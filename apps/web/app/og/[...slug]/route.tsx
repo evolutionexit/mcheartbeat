@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 import { DOC_ENTRIES, readDoc } from "@/lib/docs";
 import { own } from "@/lib/own";
 import { renderOgCard, type OgCard } from "@/lib/og-card";

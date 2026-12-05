@@ -1,6 +1,6 @@
 ---
 title: GC pressure
-description: What it means when Java's memory limit is too small and clean-ups keep freezing the server, how TickDoctor detects it, and how to raise the limit safely.
+description: What it means when Java's memory limit is too small and clean-ups keep freezing the server, how MCHeartbeat detects it, and how to raise the limit safely.
 ---
 
 # GC pressure

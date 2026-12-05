@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { sql } from "drizzle-orm";
-import { AUTH_LIMITS, CSRF_COOKIE, SESSION_COOKIE, discordPendingResponse, sessionResponse, verifyTokenInfo } from "@tickdoctor/shared";
+import { AUTH_LIMITS, CSRF_COOKIE, SESSION_COOKIE, discordPendingResponse, sessionResponse, verifyTokenInfo } from "@mcheartbeat/shared";
 import { hashPassword, randomToken, sha256Hex, verifyPassword } from "../src/auth/crypto.js";
 import { createServer, ensureUser } from "../src/servers.js";
 import { issueEmailToken, purgeExpiredAuth, purgePendingUsers } from "../src/auth/store.js";
@@ -91,7 +91,7 @@ describe("signup (email only) and confirmation", () => {
     expect(await r.json()).toEqual({ ok: true });
     expect(c.cookies.has(SESSION_COOKIE)).toBe(false);
     const mail = h.mailer.last(email)!;
-    expect(mail.subject).toContain("TickDoctor");
+    expect(mail.subject).toContain("MCHeartbeat");
     expect(mail.text).toContain("Confirm your email and choose your password");
     expect(mail.text).toContain("If you didn't sign up, ignore this email — nothing happens until the link is used.");
     expect(mail.text).toMatch(new RegExp(`${WEB_ORIGIN}/verify-email\\?token=[A-Za-z0-9_-]+&kind=verify`));

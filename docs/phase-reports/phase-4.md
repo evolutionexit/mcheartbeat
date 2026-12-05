@@ -39,7 +39,7 @@ Both are fixed: entity cost is now weighted by type (villagers ≫ items) with P
 - Temperature never went above 59.5 °C (the stop line was 75 °C). Swap stayed at 0. Per your instruction, no heat or swap stress was attempted.
 - **online-mode**: set to `false` at **18:04:24** (effective 18:04:30) and back to `true` at **18:38:15** (effective 18:38:28), so about 34 min. During that time the server listened **only on its Tailscale address** (`server-ip=<pi-tailscale-ip>`, verified with `ss`), with a whitelist of just the 12 bot names, and playit was inactive. All values were restored from backups.
 - ViaVersion/ViaBackwards: installed at 18:04 (checksums verified against Modrinth) and removed at 18:39. The jars are in `~/via-removed-20261109/` on the Pi.
-- Bots: 15 sessions, all clean logouts, 0 kicks in the ramp. Player counts in TickDoctor matched the bot logs (202 of 203 samples; the other one was a leave a few seconds late). **No bot name, player id or UUID was stored anywhere.**
+- Bots: 15 sessions, all clean logouts, 0 kicks in the ramp. Player counts in MCHeartbeat matched the bot logs (202 of 203 samples; the other one was a leave a few seconds late). **No bot name, player id or UUID was stored anywhere.**
 - Plugin overhead under load: 0.02–0.03 ms per tick on average, 0.31 ms worst single tick.
 - Final state: the server is stopped and disabled on boot, the heap is 4G/4G, there are no forceloads, and `server.properties` is back to the original.
 
@@ -270,7 +270,7 @@ The server starts with 1 GB of heap (-Xms) and may grow to 3 GB (-Xmx). This is 
 
 ## How to look at it
 ```sh
-cd ~/src/tickdoctor && docker compose up -d
+cd ~/src/mcheartbeat && docker compose up -d
 set -a; . ./.env; set +a
 docker compose exec -T api node dist/cli.js incident:list $PI_SERVER_ID
 docker compose exec -T api node dist/cli.js finding:list $PI_SERVER_ID

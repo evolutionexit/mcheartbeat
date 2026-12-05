@@ -1,7 +1,7 @@
 # Phase 0 report: reconnaissance and setup (2026-11-09)
 
 ## Built
-- Repo `~/src/tickdoctor` (git, branch `main`) with the layout from brief §2, pnpm workspace, TS base config, Prettier/EditorConfig, `.gitignore`, `.env.example`, dev `docker-compose.yml` (Postgres 17 + Mailpit; api/web slots ready).
+- Repo `~/src/mcheartbeat` (git, branch `main`) with the layout from brief §2, pnpm workspace, TS base config, Prettier/EditorConfig, `.gitignore`, `.env.example`, dev `docker-compose.yml` (Postgres 17 + Mailpit; api/web slots ready).
 - `README.md`, the project guide and the 8 subagent definitions (kept locally, not in the repo) (as written in the brief; `pi-ops` and `plugin-dev` got the real SSH host and the Pi facts added, no rules loosened).
 - `packages/shared`: `brand.ts`, `plans.ts`, draft contracts (`contracts/ingest.ts`, `contracts/findings.ts`).
 - `docs/architecture.md` (stack + reasons, data model, page map, risks), `docs/contracts.md` (draft v0), `docs/mockups/phase-0.md` (landing hero + dashboard).
@@ -31,10 +31,10 @@
 
 ## What I need from you
 1. **Dev machine.** This Mac has Node 22 but **no Docker and no JDK**. Options: (a) install OrbStack or Docker Desktop on the Mac (prebuilt, but virtualisation on the hackintosh may not work); (b) run dev Postgres + Mailpit on the Pi in Docker (I'd need `michel` added to the `docker` group: a system change, needs your OK); (c) the Windows desktop. For the plugin I'd install a prebuilt Temurin JDK 25 into `~/.local` (no admin, no Homebrew compile). My pick: try (a), fall back to (b).
-2. **Old ServerTelemetry plugin:** OK for pi-ops to move it out of `plugins/` during TickDoctor tests (so it doesn't skew overhead numbers)?
+2. **Old ServerTelemetry plugin:** OK for pi-ops to move it out of `plugins/` during MCHeartbeat tests (so it doesn't skew overhead numbers)?
 3. **Heap:** keep 1–3 GB, or set the Aikar-style 4 GB/4 GB? (The "heap too small" scenario in Phase 4 changes it temporarily anyway.)
 4. **Mockups** in `docs/mockups/phase-0.md`: block-grid + teal pixel accent OK? Hero leads with the waitlist?
 5. Reviewer/qa were not run: there's no code to review or test yet in Phase 0.
 
 ## How to look at it
-`cd ~/src/tickdoctor && git log --stat` · read `docs/architecture.md`, `docs/contracts.md`, `docs/mockups/phase-0.md`.
+`cd ~/src/mcheartbeat && git log --stat` · read `docs/architecture.md`, `docs/contracts.md`, `docs/mockups/phase-0.md`.

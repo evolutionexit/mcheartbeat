@@ -1,4 +1,4 @@
-import { demoDatasetMeta, finding, incidentDetail, serverDetail } from "@tickdoctor/shared";
+import { demoDatasetMeta, finding, incidentDetail, serverDetail } from "@mcheartbeat/shared";
 import { ALLOWED_PLUGINS, FAKE_UUID_RE } from "../src/demo/export.js";
 
 // Checks a demo dataset (the committed file or a fresh export) for anything private. Returns a list of problems.

@@ -1,6 +1,6 @@
 import { gzipSync } from "node:zlib";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { eventsRequest, helloRequest, metricsRequest, snapshotRequest } from "@tickdoctor/shared";
+import { eventsRequest, helloRequest, metricsRequest, snapshotRequest } from "@mcheartbeat/shared";
 import type { AppDeps } from "../src/app.js";
 import { rotateKey } from "../src/servers.js";
 import { dbKeyVerifier } from "../src/ingest/auth.js";

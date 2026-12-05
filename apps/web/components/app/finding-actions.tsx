@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CONFIG_RULE_IDS, RECHECK_DEFAULTS, type FindingView } from "@tickdoctor/shared";
+import { CONFIG_RULE_IDS, RECHECK_DEFAULTS, type FindingView } from "@mcheartbeat/shared";
 import { friendlyError } from "@/lib/api";
 import { DEMO_TOOLTIP, useServerEnv } from "@/lib/server-env";
 import { Alert, Dialog } from "../ui";

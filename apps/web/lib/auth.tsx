@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import type { SessionUser } from "@tickdoctor/shared";
+import type { SessionUser } from "@mcheartbeat/shared";
 import { api, friendlyError, onUnauthorized } from "./api";
 
 interface AuthCtx {

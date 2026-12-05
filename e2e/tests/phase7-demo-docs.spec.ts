@@ -80,7 +80,7 @@ test("docs: /docs, every DOCS_PAGES page, findings index and all 11 rule pages, 
     const body = await page.locator("body").innerText();
     expect(body, p).not.toContain("Coming soon");
     expect(body.length, p).toBeGreaterThan(300);
-    expect(await page.title(), p).toMatch(/\| TickDoctor( docs)?$/);
+    expect(await page.title(), p).toMatch(/\| MCHeartbeat( docs)?$/);
     expect(await page.locator('meta[name="description"]').getAttribute("content"), p).toBeTruthy();
     // no raw Markdown / HTML leaking
     expect(body, p).not.toMatch(/^#{1,3} /m);

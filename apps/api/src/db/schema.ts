@@ -16,7 +16,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { METRIC_NAMES } from "@tickdoctor/shared";
+import { METRIC_NAMES } from "@mcheartbeat/shared";
 
 const tsz = (name: string) => timestamp(name, { withTimezone: true });
 

@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { z } from "zod";
-import { findingEvidence, ruleId as ruleIdSchema, severity as severitySchema, type FindingScope } from "@tickdoctor/shared";
+import { findingEvidence, ruleId as ruleIdSchema, severity as severitySchema, type FindingScope } from "@mcheartbeat/shared";
 import type { Db } from "../db/client.js";
 import { ms, rows } from "../db/query.js";
 import { RULES } from "../rules/index.js";

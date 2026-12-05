@@ -42,7 +42,7 @@ export const sessionUserPhase8Fields = z.object({
 
 /**
  * GET /api/account/export (session) → 200 application/json, Content-Disposition attachment
- *   "tickdoctor-export-<yyyy-mm-dd>.json", streamed (never builds the whole file in memory). Rate limit 3/hour/user; at most 2 exports run at once (429 + Retry-After 30 above that, the hourly budget is not spent); aborted after 5 min or when the client disconnects.
+ *   "mcheartbeat-export-<yyyy-mm-dd>.json", streamed (never builds the whole file in memory). Rate limit 3/hour/user; at most 2 exports run at once (429 + Retry-After 30 above that, the hourly budget is not spent); aborted after 5 min or when the client disconnects.
  * Contents (everything we hold about the user and their servers, in their own words):
  *   exportedAt, schemaVersion 1,
  *   account: email, displayName, createdAt, emailVerifiedAt, consentAt, lastSignupAt, plan (stored), effectivePlan, hasPassword

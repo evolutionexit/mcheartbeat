@@ -1,4 +1,4 @@
-import { effectivePlan, plans, type Plan, type PlanId } from "@tickdoctor/shared";
+import { effectivePlan, plans, type Plan, type PlanId } from "@mcheartbeat/shared";
 
 // The single place plan limits are read (plans.ts lives in packages/shared). Every lookup goes through
 // effectivePlanId(), which applies the BETA_ALL_PRO switch (contract app-phase8.ts): stored plans never change,

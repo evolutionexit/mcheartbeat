@@ -9,7 +9,7 @@ import {
   type MetricName,
   type incidentListItemV6,
   type incidentTimelineEntry,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 import type { z } from "zod";
 import { iso, isoOrNull, ms, rows, type Exec } from "../db/query.js";
 import { fmtDuration } from "../findings/format.js";

@@ -1,4 +1,4 @@
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 
 export const siteUrl = process.env.WEB_PUBLIC_URL ?? "http://localhost:3000";
 

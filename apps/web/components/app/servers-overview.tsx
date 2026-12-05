@@ -47,7 +47,7 @@ export function ServersOverview() {
             </Link>
           }
         >
-          <p>Add the TickDoctor plugin to your Paper server and we&apos;ll start explaining its lag. Setup takes about five minutes.</p>
+          <p>Add the MCHeartbeat plugin to your Paper server and we&apos;ll start explaining its lag. Setup takes about five minutes.</p>
         </EmptyState>
       ) : (
         <>

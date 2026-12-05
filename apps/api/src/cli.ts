@@ -1,7 +1,7 @@
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { sql } from "drizzle-orm";
-import { findingStatus } from "@tickdoctor/shared";
+import { findingStatus } from "@mcheartbeat/shared";
 import { createDb, type Db } from "./db/client.js";
 import { buildContext } from "./findings/context.js";
 import { backfillAndEvaluate, evaluateIncident, evaluateServer } from "./findings/engine.js";
@@ -19,7 +19,7 @@ import { deleteAccount, findUserIdByEmail } from "./account/delete.js";
 import { defaultFrom, logOnlyMailer, mails, smtpMailer, type Mailer } from "./auth/mailer.js";
 import { createServer, listServers, revokeKeys, rotateKey, setUserPlan, transferServer } from "./servers.js";
 
-// pnpm --filter @tickdoctor/api cli <command>
+// pnpm --filter @mcheartbeat/api cli <command>
 //   server:create --name "<name>" --owner-email <email> [--plan free|pro|network]
 //   server:rotate-key <serverId>
 //   server:revoke-key <serverId>      (revokes every active key, issues none: the server is cut off)

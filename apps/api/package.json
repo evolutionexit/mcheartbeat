@@ -1,5 +1,5 @@
 {
-  "name": "@tickdoctor/api",
+  "name": "@mcheartbeat/api",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.6",
-    "@tickdoctor/shared": "workspace:*",
+    "@mcheartbeat/shared": "workspace:*",
     "drizzle-orm": "^0.45.4",
     "hono": "^4.13.17",
     "nodemailer": "^10.4.0",

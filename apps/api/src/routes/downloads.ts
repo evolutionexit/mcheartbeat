@@ -5,9 +5,9 @@ import { Readable } from "node:stream";
 import { Hono } from "hono";
 import { HttpError } from "../errors.js";
 
-// GET /downloads/agent/latest.jar (contract app.ts "Agent download"): newest tickdoctor-agent-<semver>.jar in AGENT_JAR_DIR.
+// GET /downloads/agent/latest.jar (contract app.ts "Agent download"): newest mcheartbeat-agent-<semver>.jar in AGENT_JAR_DIR.
 
-const JAR = /^tickdoctor-agent-(\d+)\.(\d+)\.(\d+)\.jar$/;
+const JAR = /^mcheartbeat-agent-(\d+)\.(\d+)\.(\d+)\.jar$/;
 
 export interface AgentJar {
   version: string;

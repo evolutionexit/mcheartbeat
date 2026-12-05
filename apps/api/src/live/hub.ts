@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import type { z } from "zod";
-import type { MetricSample, liveSampleEvent, liveStatusEvent } from "@tickdoctor/shared";
+import type { MetricSample, liveSampleEvent, liveStatusEvent } from "@mcheartbeat/shared";
 import type { Exec } from "../db/query.js";
 import { loadServerState, type ServerState } from "../health.js";
 

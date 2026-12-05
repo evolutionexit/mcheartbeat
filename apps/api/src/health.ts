@@ -4,7 +4,7 @@ import {
   OFFLINE_AFTER_SECONDS,
   type LatestSample,
   type ServerHealth,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 import type { Exec } from "./db/query.js";
 import { iso, isoOrNull, rows } from "./db/query.js";
 

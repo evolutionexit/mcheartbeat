@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { metricsResponse } from "@tickdoctor/shared";
+import { metricsResponse } from "@mcheartbeat/shared";
 import { metricRollups1h, metricRollups1m, metricSamples } from "../src/db/schema.js";
 import { pickResolution } from "../src/routes/metrics.js";
 import { ADMIN_TOKEN, PEPPER, WEB_ORIGIN, handle, makeApp, makeServer, resetStorage } from "./helpers.js";

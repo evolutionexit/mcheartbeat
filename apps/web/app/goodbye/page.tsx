@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 
 export const metadata: Metadata = { title: `Account deleted | ${brand.name}`, robots: { index: false, follow: false } };
 

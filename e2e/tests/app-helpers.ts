@@ -15,7 +15,7 @@ export const PASSWORD = "correct horse battery";
 
 const dcEnv = { ...process.env, PATH: `/usr/local/bin:/opt/homebrew/bin:${process.env.PATH}` };
 export const sql = (q: string): string =>
-  execFileSync("docker", ["compose", "exec", "-T", "postgres", "psql", "-U", "tickdoctor", "-tAc", q], { cwd: repo, env: dcEnv, encoding: "utf8" }).trim();
+  execFileSync("docker", ["compose", "exec", "-T", "postgres", "psql", "-U", "mcheartbeat", "-tAc", q], { cwd: repo, env: dcEnv, encoding: "utf8" }).trim();
 
 export const uid = () => randomBytes(4).toString("hex");
 export const uniqueEmail = (tag = "u") => `e2e-${tag}-${Date.now().toString(36)}${uid()}@test.local`;

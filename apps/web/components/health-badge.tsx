@@ -1,4 +1,4 @@
-import type { ServerHealth } from "@tickdoctor/shared";
+import type { ServerHealth } from "@mcheartbeat/shared";
 
 // Colour-blind friendly: every state is icon shape + word + colour.
 const config: Record<ServerHealth, { label: string; icon: React.ReactNode }> = {

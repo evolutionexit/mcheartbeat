@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { RECHECK_DEFAULTS } from "@tickdoctor/shared";
+import { RECHECK_DEFAULTS } from "@mcheartbeat/shared";
 import { parseSecretsKey } from "./alerts/crypto.js";
 
 const isSecretsKey = (v: string) => {
@@ -118,7 +118,7 @@ const envSchema = z
     MAIL_FROM: z.preprocess((v) => (v === "" ? undefined : v), z.string().min(3).max(200).optional()),
     /** api-url written into the agent config snippet (default WEB_PUBLIC_URL). */
     AGENT_API_URL: z.preprocess((v) => (v === "" ? undefined : v), z.string().url().optional()),
-    /** Directory with tickdoctor-agent-<semver>.jar files served by GET /downloads/agent/latest.jar. */
+    /** Directory with mcheartbeat-agent-<semver>.jar files served by GET /downloads/agent/latest.jar. */
     AGENT_JAR_DIR: optStr,
     /** Discord OAuth (optional): all three set → enabled. Redirect = <WEB_PUBLIC_URL>/api/auth/discord/callback. */
     DISCORD_CLIENT_ID: optStr,

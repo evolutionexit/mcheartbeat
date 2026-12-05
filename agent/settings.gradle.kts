@@ -1,1 +1,1 @@
-rootProject.name = "tickdoctor-agent"
+rootProject.name = "mcheartbeat-agent"

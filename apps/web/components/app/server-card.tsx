@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ServerSummary } from "@tickdoctor/shared";
+import type { ServerSummary } from "@mcheartbeat/shared";
 import { ago, num, severityWord } from "@/lib/format";
 import { HealthBadge } from "../health-badge";
 

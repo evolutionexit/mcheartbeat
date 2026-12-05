@@ -3,12 +3,12 @@
 ## 1. Big picture
 
 ```
- Minecraft server (Paper)                    TickDoctor cloud                        Browser
+ Minecraft server (Paper)                    MCHeartbeat cloud                        Browser
 ┌──────────────────────────┐   HTTPS/JSON   ┌───────────────────────────────┐      ┌──────────────┐
-│ tickdoctor-agent.jar     │ ─────────────▶ │ apps/api (Hono, Node 22)      │ ◀──▶ │ apps/web     │
+│ mcheartbeat-agent.jar     │ ─────────────▶ │ apps/api (Hono, Node 22)      │ ◀──▶ │ apps/web     │
 │  collectors (main+async) │  hello/metrics │  ingest → metric_samples      │ JSON │ (Next.js)    │
 │  disk ring buffer        │  events/snap   │  rollup job (1m, 1h)          │ SSE  │ marketing,   │
-│  /tickdoctor commands    │ ◀───────────── │  incident detector → snapshot │      │ docs, app,   │
+│  /mcheartbeat commands    │ ◀───────────── │  incident detector → snapshot │      │ docs, app,   │
 └──────────────────────────┘  remote config │  rules engine → findings      │      │ status pages │
                                             │  alerts → Discord webhooks    │      └──────────────┘
                                             │  Postgres 17 (Drizzle)        │
@@ -79,7 +79,7 @@ See brief §5. Grouping in `apps/web/app/`:
 - `legal/` → MDX drafts
 
 ## 6. Where things run (dev)
-- Code lives on the Mac in `~/src/tickdoctor`: Node 22, pnpm, Docker via OrbStack, Temurin JDK 25 in `~/.local`.
+- Code lives on the Mac in `~/src/mcheartbeat`: Node 22, pnpm, Docker via OrbStack, Temurin JDK 25 in `~/.local`.
 - Pi = test Minecraft server only, operated by `pi-ops`.
 
 ## 7. Risks

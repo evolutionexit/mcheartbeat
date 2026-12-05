@@ -1,4 +1,4 @@
-import { brand, type PublicStatus } from "@tickdoctor/shared";
+import { brand, type PublicStatus } from "@mcheartbeat/shared";
 
 // GET /badge/:slug.svg (contract app-phase7.ts): a shields-style flat badge. Self-contained (no external refs,
 // no fonts to fetch, no scripts); every piece of text is XML-escaped.

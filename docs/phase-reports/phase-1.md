@@ -9,11 +9,11 @@
 
 ## How to run it
 ```sh
-cd ~/src/tickdoctor
+cd ~/src/mcheartbeat
 docker compose up -d --build     # → http://localhost:3000   (Mailpit UI http://localhost:8025)
-docker compose exec postgres psql -U tickdoctor -c 'select * from waitlist'
+docker compose exec postgres psql -U mcheartbeat -c 'select * from waitlist'
 ```
-Tests: `pnpm --filter @tickdoctor/api test` (37) · `cd e2e && npx playwright test` (desktop + mobile, 67 pass / 3 skipped by design).
+Tests: `pnpm --filter @mcheartbeat/api test` (37) · `cd e2e && npx playwright test` (desktop + mobile, 67 pass / 3 skipped by design).
 
 ## Design decisions worth knowing
 1. **Caddy is the single front door** (`Caddyfile`). It sends `/api`, `/v1`, `/badge`, `/downloads`, `/health` to the API and everything else to the website. Why: Next.js passes a client's own `X-Forwarded-For` header through unchanged, so the reviewer and I could bypass the per-IP rate limit by faking it. Caddy replaces that header with the real address. The API isn't reachable directly any more. Caddy also adds security headers (CSP, no framing…) and keeps no access log, so no IPs land on disk. The same setup is what we'll use in production.
@@ -33,7 +33,7 @@ Tests: `pnpm --filter @tickdoctor/api test` (37) · `cd e2e && npx playwright te
 
 ## Open items / TODOs for you
 - Founding-discount terms (TODO in copy). Pricing FAQ answers for "what happens at the limit?" and "cancel/change plan" are hidden until written.
-- Real domain + support email (`brand.ts` uses `tickdoctor.example`).
+- Real domain + support email (`brand.ts` uses `mcheartbeat.com`).
 - Before the waitlist goes public: a real privacy policy (what's stored, purpose, retention, contact) and a way to remove emails. The legal pages are still stubs.
 - Links to /docs, /demo, /changelog are hidden until Phase 7 (one flag in `apps/web/lib/site.ts`).
 - Performance claim ("< 0.5 ms/tick") stays out until Phase 2 measures it.

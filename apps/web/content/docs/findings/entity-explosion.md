@@ -1,6 +1,6 @@
 ---
 title: Entity explosion
-description: What it means when TickDoctor finds far too many mobs, items or minecarts, what it looks at, when it fires, and how to clear and prevent the pile.
+description: What it means when MCHeartbeat finds far too many mobs, items or minecarts, what it looks at, when it fires, and how to clear and prevent the pile.
 ---
 
 # Entity explosion

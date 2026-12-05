@@ -9,7 +9,7 @@ import { repo } from "./app-helpers";
 const dcEnv = { ...process.env, PATH: `/usr/local/bin:/opt/homebrew/bin:${process.env.PATH}` };
 /** Runs a (possibly large) SQL script through psql stdin. */
 export function sqlScript(script: string): string {
-  return execFileSync("docker", ["compose", "exec", "-T", "postgres", "psql", "-U", "tickdoctor", "-tA", "-v", "ON_ERROR_STOP=1"], {
+  return execFileSync("docker", ["compose", "exec", "-T", "postgres", "psql", "-U", "mcheartbeat", "-tA", "-v", "ON_ERROR_STOP=1"], {
     cwd: repo,
     env: dcEnv,
     encoding: "utf8",

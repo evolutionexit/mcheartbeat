@@ -1,11 +1,11 @@
 ---
 title: JVM flags
-description: What TickDoctor checks in your Java start settings, including memory size, Xms and Xmx, and Aikar's flags, and which of those are tuning tips that never alert.
+description: What MCHeartbeat checks in your Java start settings, including memory size, Xms and Xmx, and Aikar's flags, and which of those are tuning tips that never alert.
 ---
 
 # JVM flags
 
-JVM flags are the options after `java` in your start script, systemd service or hosting panel. They decide how much memory the server gets and how Java cleans it up. TickDoctor reads them from the plugin's hello at startup and checks a handful of common problems. This is configuration, so it doesn't need an incident, and each problem is its own finding, so fixing one clears exactly that one.
+JVM flags are the options after `java` in your start script, systemd service or hosting panel. They decide how much memory the server gets and how Java cleans it up. MCHeartbeat reads them from the plugin's hello at startup and checks a handful of common problems. This is configuration, so it doesn't need an incident, and each problem is its own finding, so fixing one clears exactly that one.
 
 ## The checks
 

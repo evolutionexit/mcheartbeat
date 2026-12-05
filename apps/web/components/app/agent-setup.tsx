@@ -27,7 +27,7 @@ export function AgentSetupPanel({ setup }: { setup: AgentSetup }) {
           <Step n={2} />
           <div className="min-w-0 flex-1">
             <p className="font-medium">
-              Start the server once so the plugin makes its config, then paste these lines into <code className="inline">plugins/TickDoctor/config.yml</code>.
+              Start the server once so the plugin makes its config, then paste these lines into <code className="inline">plugins/MCHeartbeat/config.yml</code>.
             </p>
             <div className="mt-3">
               <CodeBlock label="config.yml" text={setup.configSnippet} copyLabel="Copy snippet" />

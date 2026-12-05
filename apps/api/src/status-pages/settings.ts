@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { RESERVED_SLUGS, STATUS_SLUG_RE, brand, type StatusPageSettings } from "@tickdoctor/shared";
+import { RESERVED_SLUGS, STATUS_SLUG_RE, brand, type StatusPageSettings } from "@mcheartbeat/shared";
 import { rows, type Exec } from "../db/query.js";
 import { planOf } from "../limits.js";
 import { slugify } from "../servers.js";
@@ -10,8 +10,8 @@ import { slugify } from "../servers.js";
 export type StoredSettings = Omit<StatusPageSettings, "publicUrl" | "badgeUrl">;
 
 const RESERVED = new Set<string>(RESERVED_SLUGS);
-/** Brand words nobody may use as the first or last hyphen-separated part of a slug (tickdoctor-status, mojang-official). */
-export const BRAND_TOKENS = new Set(["tickdoctor", "mojang", "minecraft", brand.name.toLowerCase().replace(/[^a-z0-9]/g, "")]);
+/** Brand words nobody may use as the first or last hyphen-separated part of a slug (mcheartbeat-status, mojang-official). */
+export const BRAND_TOKENS = new Set(["mcheartbeat", "mojang", "minecraft", brand.name.toLowerCase().replace(/[^a-z0-9]/g, "")]);
 
 /** Control characters and bidi overrides/isolates (U+202A–U+202E, U+2066–U+2069) are removed from titles. */
 export function stripControls(s: string): string {

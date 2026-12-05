@@ -1,6 +1,6 @@
 "use client";
 
-import type { FindingView, HealthState, Severity } from "@tickdoctor/shared";
+import type { FindingView, HealthState, Severity } from "@mcheartbeat/shared";
 import { useState } from "react";
 import { Inline, Markdown } from "./markdown";
 import { chunkTp } from "@/lib/tp";

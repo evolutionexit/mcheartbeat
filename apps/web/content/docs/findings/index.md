@@ -1,11 +1,11 @@
 ---
 title: Findings reference
-description: What each TickDoctor finding means, what we look at, when it fires, how to fix it, and what Mark as fixed does. One page per finding.
+description: What each MCHeartbeat finding means, what we look at, when it fires, how to fix it, and what Mark as fixed does. One page per finding.
 ---
 
 # Findings reference
 
-A finding is TickDoctor's note about what is wrong, written like a doctor's note: what's wrong, the evidence, and what to do. Every finding has a severity, the numbers behind it (with your server's usual value next to them when we have one), a graph, and a suggested fix.
+A finding is MCHeartbeat's note about what is wrong, written like a doctor's note: what's wrong, the evidence, and what to do. Every finding has a severity, the numbers behind it (with your server's usual value next to them when we have one), a graph, and a suggested fix.
 
 On the Free plan you see each finding's title, severity and time; the explanation, evidence and suggested fix (everything described on these pages) are part of Pro. Tuning tips are free. During the beta every account has Pro.
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { FindingView } from "@tickdoctor/shared";
+import type { FindingView } from "@mcheartbeat/shared";
 import { FindingCard } from "../finding-card";
 import { FindingStatusChip, TipsNote } from "./bits";
 import { useServerEnv } from "@/lib/server-env";

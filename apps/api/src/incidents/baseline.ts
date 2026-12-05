@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { METRIC_NAMES, type Baseline, type HelloPayload, type MetricName } from "@tickdoctor/shared";
+import { METRIC_NAMES, type Baseline, type HelloPayload, type MetricName } from "@mcheartbeat/shared";
 import { ms, rows, tsArray, type Exec } from "../db/query.js";
 import { dict, ownNum } from "../rules/util.js";
 

@@ -1,11 +1,11 @@
 ---
 title: Documentation
-description: How to install the TickDoctor plugin, what it measures, how your data is handled, and how to read and fix every finding.
+description: How to install the MCHeartbeat plugin, what it measures, how your data is handled, and how to read and fix every finding.
 ---
 
-# TickDoctor documentation
+# MCHeartbeat documentation
 
-TickDoctor explains **why** your Minecraft server lags, not only that it does. A small plugin sends tick, memory, entity, chunk and host numbers to the TickDoctor app. When the server falls behind, the app opens an incident, saves a snapshot of that moment, compares it with how your server looks when it is healthy, and writes a plain-language finding with a suggested fix.
+MCHeartbeat explains **why** your Minecraft server lags, not only that it does. A small plugin sends tick, memory, entity, chunk and host numbers to the MCHeartbeat app. When the server falls behind, the app opens an incident, saves a snapshot of that moment, compares it with how your server looks when it is healthy, and writes a plain-language finding with a suggested fix.
 
 ## Start here
 
@@ -29,8 +29,8 @@ TickDoctor explains **why** your Minecraft server lags, not only that it does. A
 - **Incident**: a stretch of time when your server lagged.
 - **Finding**: what we think is wrong, with the evidence and what to do about it.
 
-## What TickDoctor is not
+## What MCHeartbeat is not
 
-It is not a profiler. [spark](https://spark.lucko.me/) (bundled with Paper) shows exactly which code is slow at the moment you run it, and it is excellent at that. TickDoctor watches continuously, so it can tell you what changed between a healthy hour and a laggy one. The two work well together. See the [FAQ](/docs/faq).
+It is not a profiler. [spark](https://spark.lucko.me/) (bundled with Paper) shows exactly which code is slow at the moment you run it, and it is excellent at that. MCHeartbeat watches continuously, so it can tell you what changed between a healthy hour and a laggy one. The two work well together. See the [FAQ](/docs/faq).
 
-TickDoctor is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.
+MCHeartbeat is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.

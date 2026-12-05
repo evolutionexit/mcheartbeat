@@ -42,10 +42,10 @@ Draft: this page is a placeholder and not legal advice. It has not been reviewed
 ## SEO meta
 
 - `/`
-  - Title: TickDoctor: find out why your Minecraft server lags
-  - Description: TickDoctor explains server lag in plain English. It captures what changed, shows the worst chunks with coordinates, and tells you what to fix. Join the early-access waitlist.
+  - Title: MCHeartbeat: find out why your Minecraft server lags
+  - Description: MCHeartbeat explains server lag in plain English. It captures what changed, shows the worst chunks with coordinates, and tells you what to fix. Join the early-access waitlist.
 - `/pricing`
-  - Title: Pricing | TickDoctor
+  - Title: Pricing | MCHeartbeat
   - Description: Free during the beta. Pro and Network plans add more servers and longer history. Early access, no payments yet. Join the waitlist.
 - Note: the brand name in titles should come from brand.name. Descriptions: keep under 160 characters.
 - Social share (optional): reuse the home title and description.

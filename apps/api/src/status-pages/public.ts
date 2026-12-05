@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import type { PublicStatus, ServerHealth } from "@tickdoctor/shared";
+import type { PublicStatus, ServerHealth } from "@mcheartbeat/shared";
 import { iso, isoOrNull, rows, type Exec } from "../db/query.js";
 import { loadServerState } from "../health.js";
 import { retentionFor } from "../limits.js";

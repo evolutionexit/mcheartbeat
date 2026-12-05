@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 import { escapeXml, renderBadge, statusBadge, textColorOn, textWidth, unknownBadge } from "../src/status-pages/badge.js";
 import { computeUptime, publicState } from "../src/status-pages/public.js";
 import { slugBase, slugProblem } from "../src/status-pages/settings.js";
@@ -104,7 +104,7 @@ describe("slug helpers", () => {
     expect(slugProblem("good-slug-1")).toBeNull();
     expect(slugProblem("support")).toMatch(/reserved/);
     expect(slugProblem("a--b")).toMatch(/3–40/);
-    expect(slugProblem("tickdoctor-fans")).toMatch(/reserved/);
+    expect(slugProblem("mcheartbeat-fans")).toMatch(/reserved/);
     expect(slugProblem("fans-of-mojang")).toMatch(/reserved/);
     expect(slugProblem("fans-of-mojang-stuff")).toBeNull();
   });

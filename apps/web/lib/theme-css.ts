@@ -1,4 +1,4 @@
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 
 const c = brand.colors;
 

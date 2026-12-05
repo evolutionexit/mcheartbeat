@@ -1,6 +1,6 @@
 ---
 title: Data and privacy
-description: Exactly what the TickDoctor plugin sends, what it never sends, how long data is kept for each plan, and how to export or delete it.
+description: Exactly what the MCHeartbeat plugin sends, what it never sends, how long data is kept for each plan, and how to export or delete it.
 ---
 
 # Data and privacy
@@ -101,7 +101,7 @@ You can do both yourself, in the app, under **Account**.
 - **What deletion can't reach.** Alert messages already posted in your Discord channel stay in Discord. Backups: deleted accounts remain in encrypted backups for up to 14 days, then are gone. TODO (Michel) confirm this backup policy before launch.
 - **A server and its data:** delete the server in its settings (you confirm by typing its name).
 - **Rotate or revoke a key:** rotate the key in the server's settings. The old key stops working immediately.
-- **Stop sending:** remove the plugin's jar, or clear `api-key` in the config and run `/tickdoctor reload`.
+- **Stop sending:** remove the plugin's jar, or clear `api-key` in the config and run `/mcheartbeat reload`.
 
 If you can't sign in, write to us and we will do it by hand within one month.
 
@@ -113,4 +113,4 @@ If you are in the EU or UK you can ask for access, correction, deletion, restric
 
 ## Contact
 
-Write to hello@tickdoctor.example. TODO (Michel): replace with the real address.
+Write to hello@mcheartbeat.com. TODO (Michel): replace with the real address.

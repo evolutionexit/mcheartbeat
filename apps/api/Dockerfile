@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# Build from the repo root:  docker build -f apps/api/Dockerfile -t tickdoctor-api .
+# Build from the repo root:  docker build -f apps/api/Dockerfile -t mcheartbeat-api .
 # Runtime env: DATABASE_URL, WEB_PUBLIC_URL, API_KEY_PEPPER, API_PORT (default 4000), TRUST_PROXY.
 # CLI inside the container: docker compose exec api node dist/cli.js server:list
 
@@ -14,11 +14,11 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/api/package.json apps/api/
 COPY packages/shared/package.json packages/shared/
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
-    pnpm install --frozen-lockfile --filter @tickdoctor/api... --allow-build=esbuild
+    pnpm install --frozen-lockfile --filter @mcheartbeat/api... --allow-build=esbuild
 COPY tsconfig.base.json ./
 COPY packages/shared packages/shared
 COPY apps/api apps/api
-RUN pnpm --filter @tickdoctor/api build
+RUN pnpm --filter @mcheartbeat/api build
 
 # ---- prod-deps: runtime dependencies only ----
 FROM base AS prod-deps
@@ -26,7 +26,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/api/package.json apps/api/
 COPY packages/shared/package.json packages/shared/
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
-    pnpm install --frozen-lockfile --prod --filter @tickdoctor/api --ignore-scripts
+    pnpm install --frozen-lockfile --prod --filter @mcheartbeat/api --ignore-scripts
 
 # ---- runtime ----
 FROM node:22-bookworm-slim AS runtime

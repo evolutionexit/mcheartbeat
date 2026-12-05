@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import type { FindingView, IncidentDetail, MetricName } from "@tickdoctor/shared";
+import type { FindingView, IncidentDetail, MetricName } from "@mcheartbeat/shared";
 import { ApiError, friendlyError } from "@/lib/api";
 import { align, type Aligned } from "@/lib/chart-data";
 import { chunkTp } from "@/lib/tp";
@@ -247,7 +247,7 @@ function WhatChanged({ w, locked }: { w: IncidentDetail["whatChanged"]; locked: 
       </p>
       {!w.baselineAvailable ? (
         <p className="mt-2 rounded-md border border-line bg-surface-2 p-3 text-sm">
-          <strong>No healthy baseline yet.</strong> TickDoctor needs some time with your server running well before it can say what&apos;s different. Until then we can only show the numbers during the lag, without a &quot;usual&quot; to compare to. The more normal hours it sees, the more useful this gets.
+          <strong>No healthy baseline yet.</strong> MCHeartbeat needs some time with your server running well before it can say what&apos;s different. Until then we can only show the numbers during the lag, without a &quot;usual&quot; to compare to. The more normal hours it sees, the more useful this gets.
         </p>
       ) : null}
       {w.items.length === 0 ? (

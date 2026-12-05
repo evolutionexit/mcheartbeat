@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { isTuningTip, type Finding, type FindingView } from "@tickdoctor/shared";
+import { isTuningTip, type Finding, type FindingView } from "@mcheartbeat/shared";
 import { rows, type Exec } from "../db/query.js";
 import { planOf } from "../limits.js";
 

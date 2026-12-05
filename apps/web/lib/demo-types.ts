@@ -1,4 +1,4 @@
-import type { Finding, IncidentDetail, MetricName } from "@tickdoctor/shared";
+import type { Finding, IncidentDetail, MetricName } from "@mcheartbeat/shared";
 
 /**
  * Shape of apps/web/content/demo/dataset.json (written by apps/api/src/demo/export.ts, contract: app-phase7.ts).

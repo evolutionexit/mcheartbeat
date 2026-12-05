@@ -1,5 +1,5 @@
 import { sql, type SQL } from "drizzle-orm";
-import { SEVERITIES, SEVERITY_RANK, isTuningTip, type Finding, type Severity } from "@tickdoctor/shared";
+import { SEVERITIES, SEVERITY_RANK, isTuningTip, type Finding, type Severity } from "@mcheartbeat/shared";
 
 // Tuning tips (contract app-phase6.ts): `isTuningTip` from shared is the only definition. SQL filters are derived
 // from it, so a change there changes every query (server card top finding, incident findings, alerts).

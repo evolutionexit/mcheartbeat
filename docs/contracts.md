@@ -4,14 +4,14 @@ The TypeScript source of truth is `packages/shared/src/contracts/`. This file ex
 
 ## 1. Plugin → API (ingest) — v1, frozen in Phase 2
 
-Source: zod schemas in `packages/shared/src/contracts/ingest.ts`. Generated JSON Schema for the Java plugin: `docs/contracts/ingest.schema.json` (`pnpm --filter @tickdoctor/shared gen:schema`; re-run after any contract change). Every array and string has a max size.
+Source: zod schemas in `packages/shared/src/contracts/ingest.ts`. Generated JSON Schema for the Java plugin: `docs/contracts/ingest.schema.json` (`pnpm --filter @mcheartbeat/shared gen:schema`; re-run after any contract change). Every array and string has a max size.
 
 | Endpoint | When | Body (`payload` inside the envelope) |
 |---|---|---|
 | `POST /v1/ingest/hello` | On plugin enable, and again after `plugins_changed` | `HelloPayload`: software/versions, JVM flags and heap, host model, view/sim distance, entity activation range, worlds, plugins, privacy mode |
 | `POST /v1/ingest/metrics` | Every 10 s (configurable) | `MetricsPayload`: 1..n `MetricSample` (more than one after a reconnect flushes the buffer) |
 | `POST /v1/ingest/events` | Batched, flushed within 5 s | `EventsPayload`: start/stop/crash, join/leave, can't-keep-up, exceptions (folded by `stackHash`), plugin changes |
-| `POST /v1/ingest/snapshot` | MSPT p95 over threshold, `/tickdoctor snapshot`, or the API asked for one (`config.requestSnapshot`) | `SnapshotPayload`: full sample + all entity/tile types + top 50 chunks + top threads + last 5 min of events |
+| `POST /v1/ingest/snapshot` | MSPT p95 over threshold, `/mcheartbeat snapshot`, or the API asked for one (`config.requestSnapshot`) | `SnapshotPayload`: full sample + all entity/tile types + top 50 chunks + top threads + last 5 min of events |
 
 **Envelope** (all four): `{ schemaVersion, agentVersion, sentAt, bootId, payload }`.
 
@@ -96,7 +96,7 @@ Source of truth: `contracts/app-phase8.ts`. Summary:
 
 ### 5.1 Server API keys
 - Format `td_live_` + 32 random bytes base62 (shown **once** at creation/rotation). Stored: `sha256(key + API_KEY_PEPPER)` hex in `api_keys.key_hash` (unique) and the first 12 chars as `prefix` for display. Lookup by hash; `revoked_at` set → `401 revoked_key`; unknown → `401 invalid_key`.
-- Until Phase 5 (app + onboarding) servers and keys are created with a CLI: `pnpm --filter @tickdoctor/api cli server:create --name "<name>" --owner-email <email>` (creates the user if missing, prints server id + key once), `server:rotate-key <serverId>`, `server:list`.
+- Until Phase 5 (app + onboarding) servers and keys are created with a CLI: `pnpm --filter @mcheartbeat/api cli server:create --name "<name>" --owner-email <email>` (creates the user if missing, prints server id + key once), `server:rotate-key <serverId>`, `server:list`.
 - The Phase 2 stub key (`INGEST_STUB_KEY`) is removed in Phase 3.
 
 ### 5.2 What each ingest call stores
@@ -120,7 +120,7 @@ Source of truth: `contracts/app-phase8.ts`. Summary:
 Auth until Phase 5: `Authorization: Bearer <DEV_ADMIN_TOKEN>` (dev only, refused when `NODE_ENV=production`, like the other dev settings). Phase 5 replaces it with the session cookie + "server belongs to user" check (404 otherwise). Errors use the app shape `{ error: { code, message } }`.
 
 ### 5.5 Seed data
-`pnpm seed` (scripts/seed.ts): demo user `demo@tickdoctor.local`, 2 servers ("Pi Survival" on a Pi 5 profile, "Friends SMP" on a 4-core VPS profile), 30 days of realistic data: day/night player curves, healthy baseline, and lag episodes (entity build-up, a plugin update followed by degradation, a heap-pressure week, a hot afternoon with throttling) so Phase 4's detector and rules have something to find. Older days are written as rollups directly; the last 24 h as raw samples. Idempotent (`--reset` wipes demo data only).
+`pnpm seed` (scripts/seed.ts): demo user `demo@mcheartbeat.local`, 2 servers ("Pi Survival" on a Pi 5 profile, "Friends SMP" on a 4-core VPS profile), 30 days of realistic data: day/night player curves, healthy baseline, and lag episodes (entity build-up, a plugin update followed by degradation, a heap-pressure week, a hot afternoon with throttling) so Phase 4's detector and rules have something to find. Older days are written as rollups directly; the last 24 h as raw samples. Idempotent (`--reset` wipes demo data only).
 
 ## 6. Incidents, baselines, rules, findings (Phase 4, frozen)
 

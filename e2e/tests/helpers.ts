@@ -29,7 +29,7 @@ export async function expectNoHScroll(page: Page) {
 export function psqlCount(email: string): number {
   const out = execFileSync(
     "docker",
-    ["compose", "exec", "-T", "postgres", "psql", "-U", "tickdoctor", "-tAc", `select count(*) from waitlist where email='${email}'`],
+    ["compose", "exec", "-T", "postgres", "psql", "-U", "mcheartbeat", "-tAc", `select count(*) from waitlist where email='${email}'`],
     { cwd: repoRoot, env: { ...process.env, PATH: `/usr/local/bin:${process.env.PATH}` } },
   );
   return Number(out.toString().trim());

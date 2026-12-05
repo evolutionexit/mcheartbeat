@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { DETECTOR } from "@tickdoctor/shared";
+import { DETECTOR } from "@mcheartbeat/shared";
 import type { Db } from "../db/client.js";
 import { rows } from "../db/query.js";
 import type { RecheckConfig } from "../env.js";

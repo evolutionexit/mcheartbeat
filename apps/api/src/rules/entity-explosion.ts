@@ -5,7 +5,7 @@
 // then the raw samples' detail (top 20 types per world + the 10 worst chunks). Compared with the baseline's
 // per-type medians when there is one, scaled by player count (more players → more mobs and drops, legitimately).
 // Rollup-only incidents (no detail, no snapshot) can't be judged: no finding.
-import { worldToDimension } from "@tickdoctor/shared";
+import { worldToDimension } from "@mcheartbeat/shared";
 import type { RuleContext, RuleFinding } from "./types.js";
 import {
   theWorld,

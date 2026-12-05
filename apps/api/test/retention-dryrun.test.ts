@@ -8,7 +8,7 @@ import { handle, makeServer, resetStorage } from "./helpers.js";
 // Dry run of the retention job against rows straddling every window boundary, for every plan, with the
 // beta switch off and on. Windows are hard-coded here on purpose (they are the documented numbers in
 // pricing.md / docs data-and-privacy.md), so a change in plans.ts has to be a conscious change here too.
-// Safe against any database named by TEST_DATABASE_URL (default tickdoctor_test); never the dev database.
+// Safe against any database named by TEST_DATABASE_URL (default mcheartbeat_test); never the dev database.
 
 afterAll(() => handle.close());
 beforeEach(resetStorage);

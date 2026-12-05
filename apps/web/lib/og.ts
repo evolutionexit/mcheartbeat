@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 
 /** Shared base for per-page metadata: spread these, then override title/description/url. */
 export const baseOpenGraph = {

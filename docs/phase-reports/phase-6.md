@@ -12,7 +12,7 @@
 
 ## Live tests (2026-11-13, your Pi "Overleven")
 1. **Mark as fixed through the real UI button** — passed. Pi started with `-Xms1G -Xmx4G` → tip "starting memory and maximum memory are different" appeared within seconds (15:33 UTC) → memory back to 4G/4G + restart → **Mark as fixed** pressed in your app (15:37:58) → **Confirmed fixed, resolved by owner** at 16:02:14 (24 min: 15-min window + the 5-min recheck job). Heap drop-in back to the original checksum, server stopped + disabled.
-2. **Discord alerts in a real channel** (`#tickdoctor-test` on Bouzelouf's server) — passed. Test alert sent (200) at 15:37; a real **"Overleven is offline"** alert went out at 16:08:14, 5½ min after the Pi stopped. A "back online" message follows the next time the Pi starts.
+2. **Discord alerts in a real channel** (`#mcheartbeat-test` on Bouzelouf's server) — passed. Test alert sent (200) at 15:37; a real **"Overleven is offline"** alert went out at 16:08:14, 5½ min after the Pi stopped. A "back online" message follows the next time the Pi starts.
 - Earlier the same day (Phase 5 demo): you signed up, ran the wizard, and watched "Overleven" turn green with the Pi's real data.
 
 ## Review and QA
@@ -27,13 +27,13 @@
 
 ## For you
 1. **Network:** keep the Pi-Wi-Fi route, or go back to Tailscale when you're not on the Pi's Wi-Fi? (Tailscale was off on the Mac today.)
-2. **Discord channel:** `#tickdoctor-test` stays as the alert channel for "Overleven". Delete it or the webhook any time; the app then shows "alerts paused".
+2. **Discord channel:** `#mcheartbeat-test` stays as the alert channel for "Overleven". Delete it or the webhook any time; the app then shows "alerts paused".
 3. **OrbStack** still doesn't start by itself after a restart (it was down twice this week).
 4. Still open from earlier: which rules are "basic" on Free; a cleanup policy for old open incident findings before go-public.
 
 ## How to look at it
 ```sh
-cd ~/src/tickdoctor && docker compose up -d
+cd ~/src/mcheartbeat && docker compose up -d
 open http://localhost:3000/app     # Overleven → Findings: the confirmed-fixed tip; Pi (test history) → Incidents
 ```
 

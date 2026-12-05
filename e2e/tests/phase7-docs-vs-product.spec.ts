@@ -18,7 +18,7 @@ test("docs/install app-side steps match the real UI; the snippet's key makes the
     // The docs page itself renders the quoted UI labels
     await page.goto("/docs/install");
     const doc = await page.locator("main").innerText();
-    for (const s of ["Sign up", "Continue", "Add a server", "API key", "td_live_", "Download plugin", "tickdoctor-agent-", "Copy snippet", "Waiting for first data", "Your server is talking to TickDoctor.", "Open the dashboard"])
+    for (const s of ["Sign up", "Continue", "Add a server", "API key", "td_live_", "Download plugin", "mcheartbeat-agent-", "Copy snippet", "Waiting for first data", "Your server is talking to MCHeartbeat.", "Open the dashboard"])
       expect(doc, `docs mention "${s}"`).toContain(s);
 
     // Step 1.1: "Open the app and choose Sign up."
@@ -69,7 +69,7 @@ test("docs/install app-side steps match the real UI; the snippet's key makes the
     expect(key).toMatch(/^td_live_[A-Za-z0-9]{20,}$/);
     await expect(page.getByText("This is the only time we show it.")).toBeVisible();
     await expect(page.getByText(/make a new one in the server's settings/)).toBeVisible();
-    // Step 2: "press Download plugin. You get a file named tickdoctor-agent-<version>.jar"
+    // Step 2: "press Download plugin. You get a file named mcheartbeat-agent-<version>.jar"
     const dl = page.getByRole("link", { name: /^Download plugin/ });
     await expect(dl).toBeVisible();
     // An <a download> that gets an error response (404/502 while the jar dir is rebuilt) is still saved, named after the URL ("latest.jar").
@@ -77,7 +77,7 @@ test("docs/install app-side steps match the real UI; the snippet's key makes the
     const probe = await page.request.head("/downloads/agent/latest.jar");
     expect(probe.status(), "agent jar endpoint (is agent/build/libs empty or the bind mount stale after a gradle clean?)").toBe(200);
     const [download] = await Promise.all([page.waitForEvent("download"), dl.click()]);
-    expect(download.suggestedFilename()).toMatch(/^tickdoctor-agent-\d+\.\d+\.\d+\.jar$/);
+    expect(download.suggestedFilename()).toMatch(/^mcheartbeat-agent-\d+\.\d+\.\d+\.jar$/);
     // Step 4: snippet keys, order, quoting: api-url then api-key, both double-quoted
     await expect(page.getByRole("button", { name: "Copy snippet" })).toBeVisible();
     const snippet = (await page.getByLabel("config.yml").innerText()).trim();
@@ -100,10 +100,10 @@ test("docs/install app-side steps match the real UI; the snippet's key makes the
     const boot = randomUUID();
     expect((await agentPost(request, key, "hello", helloBody(boot))).status()).toBeLessThan(300);
     expect((await agentPost(request, key, "metrics", metricsBody({ players: 2 }, boot))).status()).toBeLessThan(300);
-    await expect(page.getByText("Your server is talking to TickDoctor.")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText("Your server is talking to MCHeartbeat.")).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText("Connected", { exact: true })).toBeVisible();
     await page.waitForTimeout(6000);
-    const panel = await page.getByRole("status").filter({ hasText: "Your server is talking to TickDoctor." }).innerText();
+    const panel = await page.getByRole("status").filter({ hasText: "Your server is talking to MCHeartbeat." }).innerText();
     note({ type: "green panel", description: panel.replace(/\n+/g, " | ") });
     expect.soft(panel, "BUG docs/install: \"It also shows your server software and the plugin version.\"").toMatch(/Paper|Purpur|Spigot/);
     expect.soft(panel).toMatch(/plugin v\d/);

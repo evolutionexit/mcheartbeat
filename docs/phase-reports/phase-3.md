@@ -44,10 +44,10 @@ Plugin overhead with that load: ~0.03 ms/tick average, 0.27 ms worst tick. Every
 
 ## How to look at it
 ```sh
-cd ~/src/tickdoctor && docker compose up -d
+cd ~/src/mcheartbeat && docker compose up -d
 set -a; . ./.env; set +a
 curl -s -H "Authorization: Bearer $DEV_ADMIN_TOKEN" "http://localhost:3000/api/servers/$PI_SERVER_ID/metrics?metric=entities&from=2026-11-09T12:40:00Z&to=2026-11-09T13:00:00Z"
-docker compose exec postgres psql -U tickdoctor -c "select name, plan, last_seen_at from servers"
+docker compose exec postgres psql -U mcheartbeat -c "select name, plan, last_seen_at from servers"
 ```
 
 ## Next: Phase 4 (incidents + findings)

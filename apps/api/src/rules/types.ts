@@ -15,7 +15,7 @@ import type {
   Severity,
   SnapshotPayload,
   WorstChunk,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 
 /** One point in time. Raw samples (seconds ≈ 10) carry `detail`; 1-min rollups (seconds = 60) don't. */
 export interface RuleSample {

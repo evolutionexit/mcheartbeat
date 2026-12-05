@@ -1,6 +1,6 @@
 ---
 title: Install the plugin
-description: Create an account and a server, download the plugin, set api-url and api-key, restart, and check that TickDoctor is connected.
+description: Create an account and a server, download the plugin, set api-url and api-key, restart, and check that MCHeartbeat is connected.
 ---
 
 # Install the plugin
@@ -14,8 +14,8 @@ This takes about five minutes. You need access to your server's files and consol
 | Server software | **Paper 26.2 or newer** in the 26.x line. The plugin is built and tested on Paper 26.2 (build 83). |
 | Java | **Java 25.** Paper 26.2 needs it anyway, so if your server already starts, you have it. |
 | Operating system | Linux, Windows or macOS. Host numbers (CPU load and temperature, memory, swap, disk, network) are read from Linux. On other systems the plugin still works but leaves those graphs empty. |
-| Network | The server must be able to reach the TickDoctor app over **HTTPS**. Nothing needs to reach your server: no open ports. |
-| Account | A TickDoctor account with a confirmed email address. |
+| Network | The server must be able to reach the MCHeartbeat app over **HTTPS**. Nothing needs to reach your server: no open ports. |
+| Account | A MCHeartbeat account with a confirmed email address. |
 
 **Not supported**
 
@@ -36,7 +36,7 @@ Keep this page open. The "Waiting for first data…" panel at the bottom turns g
 
 ## Step 2: download the plugin
 
-On the same screen, press **Download plugin**. You get a file named `tickdoctor-agent-<version>.jar`.
+On the same screen, press **Download plugin**. You get a file named `mcheartbeat-agent-<version>.jar`.
 
 Put the jar in your server's `plugins/` folder, next to your other plugins.
 
@@ -45,12 +45,12 @@ Put the jar in your server's `plugins/` folder, next to your other plugins.
 Start (or restart) the server so the plugin can create its config file. (A brand-new Paper server stops on its very first start until you set `eula=true` in `eula.txt`; Paper's console tells you. Then start it again.) On a fresh install the console shows a warning like this. That's expected, because there is no key yet:
 
 ```
-[TickDoctor] no api-key — set api-key in plugins/TickDoctor/config.yml — get one from ... Staying idle; run /tickdoctor reload after setting it.
+[MCHeartbeat] no api-key — set api-key in plugins/MCHeartbeat/config.yml — get one from ... Staying idle; run /mcheartbeat reload after setting it.
 ```
 
 ## Step 4: paste your key
 
-Open `plugins/TickDoctor/config.yml` in your server folder and set these two values, exactly as the app's snippet shows them:
+Open `plugins/MCHeartbeat/config.yml` in your server folder and set these two values, exactly as the app's snippet shows them:
 
 ```yaml
 api-url: "https://<address shown in your snippet>"
@@ -64,7 +64,7 @@ You don't need to touch anything else. All other options have sensible defaults 
 Two details:
 
 - `api-url` must start with `https://` for any address on the public internet. Plain `http://` is only accepted for your own machine, your home network and Tailscale addresses, because your key travels with every request.
-- The plugin creates this file readable only by the user that runs the server. If you copy or edit it in a way that makes it readable for every user on the machine, the console warns you; fix it with `chmod 600 plugins/TickDoctor/config.yml` on Linux.
+- The plugin creates this file readable only by the user that runs the server. If you copy or edit it in a way that makes it readable for every user on the machine, the console warns you; fix it with `chmod 600 plugins/MCHeartbeat/config.yml` on Linux.
 
 ## Step 5: restart the server
 
@@ -72,27 +72,27 @@ Two details:
 
 Don't use `/reload`. Paper doesn't support it and it can break plugins.
 
-Can't restart right now? Running `/tickdoctor reload` in the console also picks up the new key without a restart. It only reloads TickDoctor, so it's safe, unlike `/reload`.
+Can't restart right now? Running `/mcheartbeat reload` in the console also picks up the new key without a restart. It only reloads MCHeartbeat, so it's safe, unlike `/reload`.
 
 ## Step 6: check that it works
 
 **In the console**, a few seconds after startup, you should see this line:
 
 ```
-[TickDoctor] collecting every 10 s, sending to https://... (privacy: hashed).
+[MCHeartbeat] collecting every 10 s, sending to https://... (privacy: hashed).
 ```
 
 That line means the plugin read your config and started. To confirm it is actually connected, run this in the console or in-game as an operator:
 
 ```
-/tickdoctor status
+/mcheartbeat status
 ```
 
-The first line should say `connected`. Right after startup it may say `connecting` for a few seconds. The command needs the permission `tickdoctor.admin`, which operators have by default. `/td` works as a short alias.
+The first line should say `connected`. Right after startup it may say `connecting` for a few seconds. The command needs the permission `mcheartbeat.admin`, which operators have by default. `/td` works as a short alias.
 
-**In the app**, the "Waiting for first data…" panel turns green and says "Your server is talking to TickDoctor." It also shows your server software and the plugin version. This usually happens within a minute. Press **Open the dashboard** to see your server.
+**In the app**, the "Waiting for first data…" panel turns green and says "Your server is talking to MCHeartbeat." It also shows your server software and the plugin version. This usually happens within a minute. Press **Open the dashboard** to see your server.
 
-The graphs fill in as data arrives. For the first few minutes they may say that they are filling in. Findings need more time: TickDoctor learns what "healthy" looks like for your server, so its comparisons get better over the first hours and days.
+The graphs fill in as data arrives. For the first few minutes they may say that they are filling in. Findings need more time: MCHeartbeat learns what "healthy" looks like for your server, so its comparisons get better over the first hours and days.
 
 ## If it doesn't work
 
@@ -104,4 +104,4 @@ Download the new jar from the same button, replace the old jar in `plugins/`, an
 
 ## Removing the plugin
 
-Stop the server, delete the jar and the `plugins/TickDoctor/` folder, and start the server again. Then delete the server in the app (server settings) if you also want its data removed. See [data and privacy](/docs/data-and-privacy).
+Stop the server, delete the jar and the `plugins/MCHeartbeat/` folder, and start the server again. Then delete the server in the app (server settings) if you also want its data removed. See [data and privacy](/docs/data-and-privacy).

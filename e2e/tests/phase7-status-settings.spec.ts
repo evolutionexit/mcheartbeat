@@ -33,7 +33,7 @@ test("status page settings: defaults, enable, live slug validation (invalid, res
     await expect(page.getByRole("switch", { name: "Show recent lag incidents" })).toHaveAttribute("aria-checked", "false");
     await expect(page.getByText("Turn the status page on and save to get a public link")).toBeVisible();
     // free plan: hide switch disabled and explained
-    await expect(page.getByRole("switch", { name: /Hide .Monitored with TickDoctor./ })).toBeDisabled();
+    await expect(page.getByRole("switch", { name: /Hide .Monitored with MCHeartbeat./ })).toBeDisabled();
     await expect(page.getByText(/Free pages always show/)).toBeVisible();
 
     const slug = page.getByLabel("Address");
@@ -50,10 +50,10 @@ test("status page settings: defaults, enable, live slug validation (invalid, res
     await expect(page.getByText("This address can't be used. Please choose another.")).toBeVisible();
     await expect(save).toBeDisabled();
     // brand word as first/last part (API rule BRAND_TOKENS)
-    await slug.fill("tickdoctor-status");
+    await slug.fill("mcheartbeat-status");
     const live = await page.getByText(/can't be used|reserved/).count();
     if (live === 0) {
-      test.info().annotations.push({ type: "bug", description: "slug 'tickdoctor-status' passes the live (client) validation; only the server rejects it on Save" });
+      test.info().annotations.push({ type: "bug", description: "slug 'mcheartbeat-status' passes the live (client) validation; only the server rejects it on Save" });
       await page.getByLabel("Title").fill("Brand test");
       await enable.click();
       await save.click();
@@ -120,7 +120,7 @@ test("API: invalid/reserved -> 400 fields.slug, taken -> 409, free plan can't hi
   try {
     const { server } = await createServerApi(page, "API Test");
     const base = { enabled: true, title: "T", showPlayers: true, showUptime: true, showIncidents: false, theme: "auto", hideBranding: false };
-    for (const slug of ["demo", "admin", "ab", "BAD slug", "tickdoctor-x", "x-minecraft"]) {
+    for (const slug of ["demo", "admin", "ab", "BAD slug", "mcheartbeat-x", "x-minecraft"]) {
       const r = await apiPost(page, `/api/servers/${server.id}/status-page`, { ...base, slug }, "PUT");
       expect(r.status(), slug).toBe(400);
       expect(((await r.json()) as { error: { fields?: { slug?: string } } }).error.fields?.slug, slug).toBeTruthy();

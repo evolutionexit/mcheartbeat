@@ -1,4 +1,4 @@
-# TickDoctor (working name)
+# MCHeartbeat (working name)
 
 Find out why your Minecraft server lags — in plain English.
 
@@ -20,8 +20,8 @@ docker compose up -d --build   # caddy + web + api + postgres + mailpit → http
 brew install postgresql@17 mailpit
 brew services start postgresql@17
 brew services start mailpit
-createuser -s tickdoctor && psql -d postgres -c "ALTER USER tickdoctor PASSWORD 'tickdoctor'"
-createdb -O tickdoctor tickdoctor
+createuser -s mcheartbeat && psql -d postgres -c "ALTER USER mcheartbeat PASSWORD 'mcheartbeat'"
+createdb -O mcheartbeat mcheartbeat
 cp .env.example .env     # defaults already point at localhost:5432 and localhost:1025
 pnpm install && pnpm dev # api + web on the host
 ```
@@ -30,7 +30,7 @@ Docker: everything at http://localhost:3000 (Caddy routes /api and /v1 to the AP
 
 ## Tests
 ```sh
-pnpm --filter @tickdoctor/api test
+pnpm --filter @mcheartbeat/api test
 cd e2e && pnpm install --ignore-workspace && npx playwright install chromium && npx playwright test
 ```
 

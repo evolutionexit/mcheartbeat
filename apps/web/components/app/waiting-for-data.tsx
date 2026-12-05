@@ -47,7 +47,7 @@ export function WaitingForData({ serverId, onConnected, live: liveProp }: { serv
     return (
       <div role="status" className="rounded-lg border p-4" style={{ borderColor: "color-mix(in srgb, var(--health-healthy) 60%, transparent)", background: "color-mix(in srgb, var(--health-healthy) 10%, transparent)" }}>
         <HealthBadge state="healthy" label="Connected" />
-        <p className="mt-3 font-semibold">Your server is talking to TickDoctor.</p>
+        <p className="mt-3 font-semibold">Your server is talking to MCHeartbeat.</p>
         <p className="mt-1 text-sm text-muted">
           {first?.software ? `${first.software}${first.agentVersion ? ` · plugin v${first.agentVersion}` : ""}. ` : ""}
           The first graphs appear within a minute or so.

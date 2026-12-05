@@ -1,6 +1,6 @@
 ---
 title: Plugin change before lag
-description: What it means when the server got slower after a plugin was added, updated or removed, how TickDoctor decides, and how to test and roll back safely.
+description: What it means when the server got slower after a plugin was added, updated or removed, how MCHeartbeat decides, and how to test and roll back safely.
 ---
 
 # Plugin change before lag

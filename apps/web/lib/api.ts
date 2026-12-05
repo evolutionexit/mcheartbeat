@@ -29,7 +29,7 @@ import {
   type StatusPageSettings,
   type ApiErrorCode,
   type MetricName,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 import { z } from "zod";
 
 export class ApiError extends Error {
@@ -213,7 +213,7 @@ export async function downloadAccountExport(): Promise<void> {
   } catch {
     throw new ApiError(0, "network", FRIENDLY.network!);
   }
-  const name = /filename="?([^";]+)"?/.exec(res.headers.get("Content-Disposition") ?? "")?.[1] ?? `tickdoctor-export-${new Date().toISOString().slice(0, 10)}.json`;
+  const name = /filename="?([^";]+)"?/.exec(res.headers.get("Content-Disposition") ?? "")?.[1] ?? `mcheartbeat-export-${new Date().toISOString().slice(0, 10)}.json`;
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

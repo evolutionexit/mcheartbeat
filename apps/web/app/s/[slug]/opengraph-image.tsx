@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 import { fetchPublicStatus, pct, STATE_VIEW } from "@/lib/public-status";
 
 export const alt = "Server status";

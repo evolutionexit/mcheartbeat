@@ -11,7 +11,7 @@ import {
   type AlertConfig,
   type Finding,
   type IncidentListItem,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 import type { Db } from "../db/client.js";
 import { iso, isoOrNull, rows } from "../db/query.js";
 import { HttpError } from "../errors.js";

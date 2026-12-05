@@ -1,7 +1,7 @@
 /**
  * Demo data (contracts §5.5). Run with `pnpm seed` (scripts/seed.ts → here).
  *
- *   pnpm seed                 # (re)write demo data: user demo@tickdoctor.local, 2 servers, 30 days
+ *   pnpm seed                 # (re)write demo data: user demo@mcheartbeat.local, 2 servers, 30 days
  *   pnpm seed --reset         # delete the demo user (cascades to its servers + data), then seed
  *   pnpm seed --wipe          # delete demo data only, don't seed
  *   pnpm seed --days 7 --raw-hours 6
@@ -45,7 +45,7 @@ import {
   servers,
   users,
 } from "./db/schema.js";
-import { METRIC_NAMES, type MetricName } from "@tickdoctor/shared";
+import { METRIC_NAMES, type MetricName } from "@mcheartbeat/shared";
 import { rebuildHoursFromMinutes, runRollup } from "./jobs/rollup.js";
 import { backfillAndEvaluate, evaluateServer } from "./findings/engine.js";
 import { canonicalJson } from "./ingest/storage.js";
@@ -55,7 +55,7 @@ import type { RuleSample } from "./rules/types.js";
 const H = 3_600_000;
 const MIN = 60_000;
 
-export const DEMO_EMAIL = "demo@tickdoctor.local";
+export const DEMO_EMAIL = "demo@mcheartbeat.local";
 export const DEMO_SERVERS = {
   pi: { id: "5eed0000-0000-4000-8000-000000000001", name: "Pi Survival", slug: "demo-pi-survival" },
   smp: { id: "5eed0000-0000-4000-8000-000000000002", name: "Friends SMP", slug: "demo-friends-smp" },
@@ -348,13 +348,13 @@ function pluginsOf(p: Profile, farmControl: string) {
     ? [
         { name: "FarmControl", version: farmControl },
         { name: "LuckPerms", version: "5.5.17" },
-        { name: "TickDoctorAgent", version: "0.1.1" },
+        { name: "MCHeartbeatAgent", version: "0.1.1" },
       ]
     : [
         { name: "CoreProtect", version: "23.1" },
         { name: "EssentialsX", version: "2.21.2" },
         { name: "LuckPerms", version: "5.5.17" },
-        { name: "TickDoctorAgent", version: "0.1.1" },
+        { name: "MCHeartbeatAgent", version: "0.1.1" },
       ];
 }
 

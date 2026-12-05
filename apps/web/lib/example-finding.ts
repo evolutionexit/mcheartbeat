@@ -1,4 +1,4 @@
-import type { Finding } from "@tickdoctor/shared";
+import type { Finding } from "@mcheartbeat/shared";
 
 // Static example shown on the landing page (copy: content/landing.md §4). Not real data.
 export const exampleFinding: Finding = {

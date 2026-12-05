@@ -8,7 +8,7 @@ import {
   type MetricName,
   type ServerDetail,
   type demoDatasetMeta,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 import type { z } from "zod";
 import type { Db } from "../db/client.js";
 import { rows } from "../db/query.js";
@@ -48,7 +48,7 @@ export const DEMO_METRICS: MetricName[] = [
   "disk_used_bytes",
 ];
 /** Plugin names that may appear (public, ours). Compared case-insensitively. */
-export const ALLOWED_PLUGINS = ["spark", "TickDoctor"];
+export const ALLOWED_PLUGINS = ["spark", "MCHeartbeat"];
 export const DEFAULT_WORLDS = ["world", "world_nether", "world_the_end"];
 export const FAKE_UUID_RE = /^de300000-0000-4000-8000-\d{12}$/;
 export const ANCHOR_NOTE = "all times are seconds before the latest sample";

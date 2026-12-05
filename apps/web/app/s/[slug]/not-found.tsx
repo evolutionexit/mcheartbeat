@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 
 export const metadata: Metadata = { title: "Status page not found", robots: { index: false, follow: false } };
 

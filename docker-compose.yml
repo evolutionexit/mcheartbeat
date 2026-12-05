@@ -26,9 +26,9 @@ services:
     restart: unless-stopped
     image: postgres:17
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-tickdoctor}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tickdoctor}
-      POSTGRES_DB: ${POSTGRES_DB:-tickdoctor}
+      POSTGRES_USER: ${POSTGRES_USER:-mcheartbeat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mcheartbeat}
+      POSTGRES_DB: ${POSTGRES_DB:-mcheartbeat}
     ports: ["127.0.0.1:5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
@@ -45,7 +45,7 @@ services:
     restart: unless-stopped
     build: { context: ., dockerfile: apps/api/Dockerfile }
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-tickdoctor}:${POSTGRES_PASSWORD:-tickdoctor}@postgres:5432/${POSTGRES_DB:-tickdoctor}
+      DATABASE_URL: postgres://${POSTGRES_USER:-mcheartbeat}:${POSTGRES_PASSWORD:-mcheartbeat}@postgres:5432/${POSTGRES_DB:-mcheartbeat}
       API_PORT: "4000"
       WEB_PUBLIC_URL: ${WEB_PUBLIC_URL:-http://localhost:3000}
       TRUST_PROXY: "true" # only reachable through Caddy, which sets X-Forwarded-For

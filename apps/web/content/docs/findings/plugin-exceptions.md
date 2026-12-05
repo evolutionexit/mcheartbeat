@@ -1,6 +1,6 @@
 ---
 title: Plugin exceptions
-description: What it means when the same error keeps repeating in the log, how TickDoctor links errors to a plugin, when it fires, and how to report or fix it.
+description: What it means when the same error keeps repeating in the log, how MCHeartbeat links errors to a plugin, when it fires, and how to report or fix it.
 ---
 
 # Plugin exceptions

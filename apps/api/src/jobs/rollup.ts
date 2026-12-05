@@ -1,5 +1,5 @@
 import { sql, type SQL } from "drizzle-orm";
-import { METRIC_NAMES } from "@tickdoctor/shared";
+import { METRIC_NAMES } from "@mcheartbeat/shared";
 import type { Db } from "../db/client.js";
 
 // Raw → metric_rollups_1m → metric_rollups_1h (contracts §5.3).

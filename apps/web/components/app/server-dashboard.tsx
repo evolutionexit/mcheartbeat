@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import type { IncidentListItem, MetricName, MetricsResponse } from "@tickdoctor/shared";
+import type { IncidentListItem, MetricName, MetricsResponse } from "@mcheartbeat/shared";
 import { ApiError, friendlyError } from "@/lib/api";
 import { useServerEnv } from "@/lib/server-env";
 import { align, type Aligned } from "@/lib/chart-data";
@@ -297,7 +297,7 @@ function ServerInfoCard({ info }: { info: ServerDetail["info"] }) {
             ["Heap (max memory for Java)", bytes(info.heapMaxBytes)],
             ["Plugins", String(info.plugins)],
             ["Machine", `${info.host.os} ${info.host.arch}, ${info.host.cores} cores${info.host.cpuModel ? `, ${info.host.cpuModel}` : ""}`],
-            ["TickDoctor plugin", `v${info.agentVersion}`],
+            ["MCHeartbeat plugin", `v${info.agentVersion}`],
           ].map(([k, v]) => (
             <div key={k}>
               <dt className="text-xs uppercase tracking-wide text-muted">{k}</dt>

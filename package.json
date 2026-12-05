@@ -1,5 +1,5 @@
 {
-  "name": "tickdoctor",
+  "name": "mcheartbeat",
   "private": true,
   "packageManager": "pnpm@12.18.0",
   "engines": {
@@ -10,9 +10,9 @@
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
-    "lint": "eslint . && pnpm --filter @tickdoctor/web lint",
+    "lint": "eslint . && pnpm --filter @mcheartbeat/web lint",
     "format": "prettier --write .",
-    "seed": "pnpm --filter @tickdoctor/api exec tsx ../../scripts/seed.ts",
+    "seed": "pnpm --filter @mcheartbeat/api exec tsx ../../scripts/seed.ts",
     "e2e": "playwright test -c e2e"
   },
   "devDependencies": {

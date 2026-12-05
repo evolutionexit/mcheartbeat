@@ -2,11 +2,11 @@ plugins {
     java
 }
 
-group = "dev.tickdoctor"
+group = "dev.mcheartbeat"
 version = "0.1.6"
 
 base {
-    archivesName.set("tickdoctor-agent")
+    archivesName.set("mcheartbeat-agent")
 }
 
 java {
@@ -51,11 +51,11 @@ tasks.processResources {
 
 tasks.test {
     useJUnitPlatform()
-    systemProperty("tickdoctor.schema", rootDir.resolve("../docs/contracts/ingest.schema.json").absolutePath)
+    systemProperty("mcheartbeat.schema", rootDir.resolve("../docs/contracts/ingest.schema.json").absolutePath)
     inputs.file(rootDir.resolve("../docs/contracts/ingest.schema.json"))
     // optional: validate request bodies captured from a real server (see agent/README.md)
-    System.getenv("TICKDOCTOR_BODIES")?.let {
-        systemProperty("tickdoctor.bodies", it)
+    System.getenv("MCHEARTBEAT_BODIES")?.let {
+        systemProperty("mcheartbeat.bodies", it)
         outputs.upToDateWhen { false }
     }
     testLogging {
@@ -66,7 +66,7 @@ tasks.test {
 
 tasks.jar {
     manifest {
-        attributes("Implementation-Title" to "TickDoctor agent", "Implementation-Version" to project.version)
+        attributes("Implementation-Title" to "MCHeartbeat agent", "Implementation-Version" to project.version)
     }
 }
 

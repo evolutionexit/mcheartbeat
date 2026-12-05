@@ -1,4 +1,4 @@
-import { CSRF_COOKIE, CSRF_HEADER } from "@tickdoctor/shared";
+import { CSRF_COOKIE, CSRF_HEADER } from "@mcheartbeat/shared";
 import { MemoryMailer } from "../src/auth/mailer.js";
 import type { AppDeps } from "../src/app.js";
 import { LiveHub } from "../src/live/hub.js";

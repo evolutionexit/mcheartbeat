@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { PASSWORD_MIN } from "@tickdoctor/shared";
+import { PASSWORD_MIN } from "@mcheartbeat/shared";
 import { api, ApiError, friendlyError, safeNext } from "@/lib/api";
 import { own } from "@/lib/own";
 import { Alert, Field, Spinner } from "../ui";

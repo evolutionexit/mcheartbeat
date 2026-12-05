@@ -6,7 +6,7 @@ Conventions: `## ` = section, `- Field: value` = one component prop. Text in `{b
 
 - Headline: Find out why your Minecraft server lags — in plain English.
 - Headline (tighter variant, optional A/B): Your server lagged. Here's why, and what to fix.
-- Subheadline: TickDoctor watches your server around the clock. When lag hits, it captures what changed and tells you what to fix, with coordinates.
+- Subheadline: MCHeartbeat watches your server around the clock. When lag hits, it captures what changed and tells you what to fix, with coordinates.
 - Eyebrow (above headline, optional): Early access, join the waitlist
 - Form:
   - Email label (visually hidden): Email address
@@ -48,7 +48,7 @@ Conventions: `## ` = section, `- Field: value` = one component prop. Text in `{b
   - Body: Drop one jar into your plugins folder and paste your server key. That's the whole setup.
 - Step 2:
   - Title: It watches, quietly
-  - Body: TickDoctor tracks tick time, entities, chunks and your host's health. When the server starts to lag, it captures a snapshot of that moment and compares it to how your server looks when it's healthy.
+  - Body: MCHeartbeat tracks tick time, entities, chunks and your host's health. When the server starts to lag, it captures a snapshot of that moment and compares it to how your server looks when it's healthy.
 - Step 3:
   - Title: Read what's wrong
   - Body: You get findings in plain language: what's wrong, the evidence, and what to do about it. Optionally, a Discord message tells you as it happens.
@@ -72,7 +72,7 @@ Conventions: `## ` = section, `- Field: value` = one component prop. Text in `{b
     3. Clear the pile with `/kill @e[type=item,x=1204,y=70,z=-388,distance=..32]`.
     4. To prevent a repeat, add a timed item cleanup or lower the item despawn rate in your Paper config.
   - Buttons: Copy /tp command · Mark as fixed
-  - Footnote: Example data. TickDoctor checks again later and tells you if the problem is really gone.
+  - Footnote: Example data. MCHeartbeat checks again later and tells you if the problem is really gone.
 
 ## 5. Features
 
@@ -89,13 +89,13 @@ Conventions: `## ` = section, `- Field: value` = one component prop. Text in `{b
 ## 6. Comparison
 
 - Section title: How it compares
-- Intro: These tools solve different problems, and several are free (ServerAnalytics too). We think TickDoctor works best next to spark, not instead of it.
+- Intro: These tools solve different problems, and several are free (ServerAnalytics too). We think MCHeartbeat works best next to spark, not instead of it.
 - Table (columns: Tool | Best at | What it doesn't try to do):
   - spark | An excellent, free profiler (bundled with Paper). Shows exactly which code is slow right now. | Watch your server over time, or explain results in plain language.
   - Plan | Deep player analytics (joins, playtime, activity) in a self-hosted web panel. | Diagnose lag causes. Performance graphs are there, but it's player-focused.
-  - ServerAnalytics (Hangar, by clanme) | Free, hosted analytics with a dashboard: TPS, MSPT, memory, entity and chunk counts, a health score, player stats, alerts (email, webhook, browser push, in-game chat) and a public status page. | Its focus is monitoring and alerting. TickDoctor's focus is explaining causes: incident snapshots, "what changed?", plain-language fixes and host health (temperature, throttling, swap, disk).
-  - TickDoctor | Diagnosis over time: lag incident snapshots, "what changed?", worst chunks, plain-language findings, host health. | Replace a profiler. For deep code-level digging, use spark.
-- Closing: Use spark when you want to dig into the code. Use Plan to understand your players. Use TickDoctor when you want to know why the server lagged last night, and what to do first.
+  - ServerAnalytics (Hangar, by clanme) | Free, hosted analytics with a dashboard: TPS, MSPT, memory, entity and chunk counts, a health score, player stats, alerts (email, webhook, browser push, in-game chat) and a public status page. | Its focus is monitoring and alerting. MCHeartbeat's focus is explaining causes: incident snapshots, "what changed?", plain-language fixes and host health (temperature, throttling, swap, disk).
+  - MCHeartbeat | Diagnosis over time: lag incident snapshots, "what changed?", worst chunks, plain-language findings, host health. | Replace a profiler. For deep code-level digging, use spark.
+- Closing: Use spark when you want to dig into the code. Use Plan to understand your players. Use MCHeartbeat when you want to know why the server lagged last night, and what to do first.
 - Footnote: Tool descriptions are based on their public pages and may be out of date. Tell us if we got something wrong. TODO: re-check before launch (ServerAnalytics row checked against its Hangar page on 2026-11-09).
 
 ## 7. Pricing teaser
@@ -122,9 +122,9 @@ Conventions: `## ` = section, `- Field: value` = one component prop. Text in `{b
 - Q: When does it launch?
   A: We're building it now. Join the waitlist and we'll email you when early access opens. TODO: add a date only when we have one.
 - Q: Do I need spark?
-  A: No, but they work well together. spark is great for deep profiling and ships with Paper. TickDoctor tells you when and why to look.
+  A: No, but they work well together. spark is great for deep profiling and ships with Paper. MCHeartbeat tells you when and why to look.
 - Q: Can I self-host it?
-  A: Not at the moment. TickDoctor is a hosted service.
+  A: Not at the moment. MCHeartbeat is a hosted service.
 
 ## 9. Final CTA
 

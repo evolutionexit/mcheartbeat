@@ -1,4 +1,4 @@
-import type { IngestRejected } from "@tickdoctor/shared";
+import type { IngestRejected } from "@mcheartbeat/shared";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 
 /**

@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { brand, EMAIL_TOKEN_TTL } from "@tickdoctor/shared";
+import { brand, EMAIL_TOKEN_TTL } from "@mcheartbeat/shared";
 
 // Auth emails: short plain text + minimal HTML, no tracking, no remote images. Product name from brand.ts.
 

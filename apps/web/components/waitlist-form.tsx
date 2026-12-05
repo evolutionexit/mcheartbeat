@@ -1,6 +1,6 @@
 "use client";
 
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 import { useEffect, useId, useRef, useState } from "react";
 
 export type WaitlistSource = "landing-hero" | "landing-footer" | "pricing-dialog";

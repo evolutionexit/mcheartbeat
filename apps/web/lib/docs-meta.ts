@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 import { pageSocial } from "./og";
 import { own } from "./own";
 import { readDoc } from "./docs";

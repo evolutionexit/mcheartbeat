@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 import { Logo } from "./logo";
 import { footerColumns } from "@/lib/site";
 

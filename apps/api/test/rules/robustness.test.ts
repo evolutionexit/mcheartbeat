@@ -1,7 +1,7 @@
 // Rules must never throw and must return [] on missing / partial / malformed data: empty samples, null hello,
 // null baseline, rollup-only samples, missing host fields, NaN values, garbage snapshots and events.
 import { describe, expect, test } from "vitest";
-import { RULE_IDS } from "@tickdoctor/shared";
+import { RULE_IDS } from "@mcheartbeat/shared";
 import { RULES } from "../../src/rules/index.js";
 import type { RuleContext } from "../../src/rules/types.js";
 import { MIN, T0, handCtx, healthyM, minuteSample, rawSeries } from "./helpers.js";

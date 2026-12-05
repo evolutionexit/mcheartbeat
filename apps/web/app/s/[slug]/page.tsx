@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 import { HealthIcon } from "@/components/health-badge";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ago, duration } from "@/lib/format";

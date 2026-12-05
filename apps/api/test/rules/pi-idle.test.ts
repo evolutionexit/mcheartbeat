@@ -1,6 +1,6 @@
 // (c) The real idle Pi (payloads captured 2026-11-09, fixtures/rules/pi-idle/): Paper 26.2 on a Pi 5, full
 // Aikar flags but -Xms1G -Xmx3G, view 8 / sim 6, no players, 0 chunks, ~330-480 MB heap used of 3 GB, 8 GB
-// RAM, 2 GB zram swap unused, 46 °C, a TickDoctor 0.1.0 → 0.1.1 plugin update minutes before.
+// RAM, 2 GB zram swap unused, 46 °C, a MCHeartbeat 0.1.0 → 0.1.1 plugin update minutes before.
 // Only jvm-flags "xms-ne-xmx" may fire. This is also the Phase 4 live test: after the switch to 4G/4G it clears.
 import { expect, test } from "vitest";
 import { RULES } from "../../src/rules/index.js";

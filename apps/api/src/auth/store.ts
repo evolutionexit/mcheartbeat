@@ -1,5 +1,5 @@
 import { and, eq, isNull, ne, sql } from "drizzle-orm";
-import { EMAIL_TOKEN_TTL, SESSION_TTL_DAYS, type SessionUser } from "@tickdoctor/shared";
+import { EMAIL_TOKEN_TTL, SESSION_TTL_DAYS, type SessionUser } from "@mcheartbeat/shared";
 import type { Db } from "../db/client.js";
 import type { Tx } from "../db/query.js";
 import { discordPendingSignups, emailTokens, sessions, users } from "../db/schema.js";

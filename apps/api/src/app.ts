@@ -8,7 +8,7 @@ import { FixedWindowLimiter, type RateLimitStore } from "./middleware/rate-limit
 import { RollingWindowCap, type GlobalCap } from "./middleware/global-cap.js";
 import { waitlistRoutes } from "./routes/waitlist.js";
 import { dbKeyVerifier, type IngestKeyVerifier } from "./ingest/auth.js";
-import { AUTH_LIMITS } from "@tickdoctor/shared";
+import { AUTH_LIMITS } from "@mcheartbeat/shared";
 import { cookieSecure } from "./env.js";
 import { serverRoutes } from "./routes/servers.js";
 import { authRoutes, type AuthLimiters } from "./routes/auth.js";

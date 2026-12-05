@@ -3,7 +3,7 @@ import { z } from "zod";
 // Plugin → API ingest payloads. v1, frozen in Phase 2.
 // Changes go through the lead and bump INGEST_SCHEMA_VERSION.
 // The API validates with these schemas; the Java plugin's tests validate its JSON against
-// the generated JSON Schema in docs/contracts/ingest.schema.json (`pnpm --filter @tickdoctor/shared gen:schema`).
+// the generated JSON Schema in docs/contracts/ingest.schema.json (`pnpm --filter @mcheartbeat/shared gen:schema`).
 // Every array has a max length so a broken or hostile agent can't send unbounded data.
 
 export const INGEST_SCHEMA_VERSION = 1;

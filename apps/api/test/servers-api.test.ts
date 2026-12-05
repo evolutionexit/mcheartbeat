@@ -10,7 +10,7 @@ import {
   metricsResponse,
   serverDetail,
   serverListResponse,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 import { findings, incidents } from "../src/db/schema.js";
 import { computeHealth, type HealthInput } from "../src/health.js";
 import { KEY_PATTERN } from "../src/keys.js";
@@ -24,8 +24,8 @@ afterAll(() => handle.close());
 beforeAll(resetStorage);
 
 const jarDir = mkdtempSync(join(tmpdir(), "td-jars-"));
-for (const v of ["0.1.2", "0.1.10", "0.1.9"]) writeFileSync(join(jarDir, `tickdoctor-agent-${v}.jar`), `jar ${v}`);
-writeFileSync(join(jarDir, "tickdoctor-agent-9.9.9-SNAPSHOT.jar"), "nope");
+for (const v of ["0.1.2", "0.1.10", "0.1.9"]) writeFileSync(join(jarDir, `mcheartbeat-agent-${v}.jar`), `jar ${v}`);
+writeFileSync(join(jarDir, "mcheartbeat-agent-9.9.9-SNAPSHOT.jar"), "nope");
 writeFileSync(join(jarDir, "other.jar"), "nope");
 
 const ENV = { WEB_PUBLIC_URL: WEB_ORIGIN, TRUST_PROXY: true, API_KEY_PEPPER: PEPPER, AGENT_JAR_DIR: jarDir, DEV_ADMIN_TOKEN: ADMIN_TOKEN };
@@ -67,7 +67,7 @@ describe("helpers", () => {
     expect(softwareLabel("Purpur", "1.21.4")).toBe("Purpur 1.21.4");
   });
   it("newest agent jar by semver", async () => {
-    expect(await findLatestAgentJar(jarDir)).toMatchObject({ version: "0.1.10", fileName: "tickdoctor-agent-0.1.10.jar" });
+    expect(await findLatestAgentJar(jarDir)).toMatchObject({ version: "0.1.10", fileName: "mcheartbeat-agent-0.1.10.jar" });
     expect(await findLatestAgentJar(undefined)).toBeNull();
     expect(await findLatestAgentJar(join(jarDir, "missing"))).toBeNull();
   });
@@ -79,7 +79,7 @@ describe("GET /downloads/agent/latest.jar", () => {
     const r = await h.app.request("/downloads/agent/latest.jar");
     expect(r.status).toBe(200);
     expect(r.headers.get("x-agent-version")).toBe("0.1.10");
-    expect(r.headers.get("content-disposition")).toBe('attachment; filename="tickdoctor-agent-0.1.10.jar"');
+    expect(r.headers.get("content-disposition")).toBe('attachment; filename="mcheartbeat-agent-0.1.10.jar"');
     expect(await r.text()).toBe("jar 0.1.10");
     const empty = mkdtempSync(join(tmpdir(), "td-empty-"));
     mkdirSync(join(empty, "x"));

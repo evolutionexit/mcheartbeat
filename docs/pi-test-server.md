@@ -18,14 +18,14 @@ A systemd FIFO socket unit (`minecraft-console.socket`, not enabled; pulled in b
 ## Throttling data
 The Pi 5 has no world-readable `/sys` source for the throttle bitmask, so `minecraft` was added to the `video` group (2026-11-09, approved) → `vcgencmd get_throttled` works for the plugin. Under-voltage alone is readable at `/sys/class/hwmon/hwmon5/in0_lcrit_alarm`. The plugin omits `throttled` when neither works.
 
-## TickDoctor plugin
-`plugins/tickdoctor-agent-<version>.jar`, config `plugins/TickDoctor/config.yml` (api-url `http://<mac-tailscale-ip>:3001` = Caddy's Tailscale listener on the Mac; key never in git). Old jars and `ServerTelemetry.jar` are in `plugins-disabled/`.
+## MCHeartbeat plugin
+`plugins/mcheartbeat-agent-<version>.jar`, config `plugins/MCHeartbeat/config.yml` (api-url `http://<mac-tailscale-ip>:3001` = Caddy's Tailscale listener on the Mac; key never in git). Old jars and `ServerTelemetry.jar` are in `plugins-disabled/`.
 During tests the Mac must be awake (`caffeinate`) with Tailscale and OrbStack running.
 
 ## Network to the Mac (2026-11-13)
 The plugin sends to `http://<mac-magicdns-name>:3001` (the Mac's Tailscale MagicDNS name). MagicDNS is off on this Pi on purpose (Wi-Fi AP + Proton WireGuard), so the name comes from **`/etc/hosts`**:
 ```
-# TickDoctor dev: Mac's Tailscale IP (MagicDNS off on this Pi). Update if the Mac's Tailscale IP changes.
+# MCHeartbeat dev: Mac's Tailscale IP (MagicDNS off on this Pi). Update if the Mac's Tailscale IP changes.
 <mac-tailscale-ip> <mac-magicdns-name>
 ```
 If the Mac's Tailscale IP changes (`tailscale ip -4` on the Mac), edit that line (and `INGEST_BIND_IP` in the Mac's `.env`). Check: `getent hosts <mac-magicdns-name>` and `curl -s http://<mac-magicdns-name>:3001/health` from the Pi.

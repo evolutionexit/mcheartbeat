@@ -1,16 +1,16 @@
-name: TickDoctor
+name: MCHeartbeat
 version: '${version}'
-main: dev.tickdoctor.agent.TickDoctorPlugin
+main: dev.mcheartbeat.agent.MCHeartbeatPlugin
 api-version: '26.2'
-description: Explains why your server lags. Sends tick, entity, chunk and host metrics to TickDoctor.
+description: Explains why your server lags. Sends tick, entity, chunk and host metrics to MCHeartbeat.
 load: POSTWORLD
 commands:
-  tickdoctor:
-    description: TickDoctor agent status, manual snapshot, reload.
+  mcheartbeat:
+    description: MCHeartbeat agent status, manual snapshot, reload.
     usage: /<command> <status|snapshot|reload>
     aliases: [td]
-    permission: tickdoctor.admin
+    permission: mcheartbeat.admin
 permissions:
-  tickdoctor.admin:
-    description: Use /tickdoctor.
+  mcheartbeat.admin:
+    description: Use /mcheartbeat.
     default: op

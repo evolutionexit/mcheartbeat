@@ -1,6 +1,6 @@
 ---
 title: View distance too high
-description: What it means when view or simulation distance is more than your hardware handles, when TickDoctor reports it, and what values to use instead.
+description: What it means when view or simulation distance is more than your hardware handles, when MCHeartbeat reports it, and what values to use instead.
 ---
 
 # View distance too high

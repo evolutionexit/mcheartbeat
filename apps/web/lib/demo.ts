@@ -9,7 +9,7 @@ import {
   type ServerDetail,
   isTuningTip,
   SEVERITY_RANK,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 import { ApiError } from "./api";
 import type { DemoDataset, DemoPoint } from "./demo-types";
 import type { ServerApi } from "./server-env";

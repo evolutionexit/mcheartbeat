@@ -1,5 +1,5 @@
 {
-  "name": "@tickdoctor/web",
+  "name": "@mcheartbeat/web",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@tickdoctor/shared": "workspace:*",
+    "@mcheartbeat/shared": "workspace:*",
     "geist": "^1.9.2",
     "next": "^15.5.0",
     "react": "^19.1.0",

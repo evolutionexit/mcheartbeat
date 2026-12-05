@@ -1,4 +1,4 @@
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 import { fmtDuration } from "../findings/format.js";
 
 // Discord message texts: apps/web/content/phase6-copy.md "Discord alert messages" (copywriter). Plain embed, no

@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { METRIC_NAMES, type HelloPayload, type HostSample, type Incident, type MetricName, type SnapshotPayload } from "@tickdoctor/shared";
+import { METRIC_NAMES, type HelloPayload, type HostSample, type Incident, type MetricName, type SnapshotPayload } from "@mcheartbeat/shared";
 import { iso, ms, rows, type Exec } from "../db/query.js";
 import { getIncident } from "../incidents/store.js";
 import { effectivePlanId } from "../limits.js";

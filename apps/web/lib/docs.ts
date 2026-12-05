@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { DOCS_PAGES, RULE_IDS } from "@tickdoctor/shared";
+import { DOCS_PAGES, RULE_IDS } from "@mcheartbeat/shared";
 
 // Docs are Markdown written by the copywriter in apps/web/content/docs/ (+ content/changelog.md), read at build time.
 // A missing file renders a "Coming soon" stub, so the routes build before the content lands.

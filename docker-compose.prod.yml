@@ -35,7 +35,7 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB:-tickdoctor}
+      POSTGRES_DB: ${POSTGRES_DB:-mcheartbeat}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -53,7 +53,7 @@ services:
     restart: unless-stopped
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-tickdoctor}
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-mcheartbeat}
       API_PORT: 4000
       API_HOST: 0.0.0.0
       WEB_PUBLIC_URL: https://${DOMAIN}
@@ -75,7 +75,7 @@ services:
       AGENT_JAR_DIR: /agent-jars
       WAITLIST_GLOBAL_CAP_PER_HOUR: ${WAITLIST_GLOBAL_CAP_PER_HOUR:-200}
     volumes:
-      - ./agent-jars:/agent-jars:ro # copy tickdoctor-agent-<version>.jar releases here
+      - ./agent-jars:/agent-jars:ro # copy mcheartbeat-agent-<version>.jar releases here
     depends_on:
       postgres: { condition: service_healthy }
     logging: *logging
@@ -106,7 +106,7 @@ services:
     environment:
       PGHOST: postgres
       PGUSER: ${POSTGRES_USER}
-      PGDATABASE: ${POSTGRES_DB:-tickdoctor}
+      PGDATABASE: ${POSTGRES_DB:-mcheartbeat}
       PGPASSWORD: ${POSTGRES_PASSWORD}
       BACKUP_AGE_RECIPIENT: ${BACKUP_AGE_RECIPIENT:?set BACKUP_AGE_RECIPIENT in .env.prod (age public key, see .env.prod.example)}
     volumes:

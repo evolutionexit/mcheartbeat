@@ -1,10 +1,10 @@
 # Phase 2 report: plugin MVP (2026-11-09)
 
 ## What exists
-- **`agent/build/libs/tickdoctor-agent-0.1.1.jar`** (202 KB), installed on the Pi (`/opt/minecraft/server/plugins/`), Paper 26.2 / Java 25. Zero bundled dependencies (JDK + Paper API + the Gson/Log4j Paper already ships).
+- **`agent/build/libs/mcheartbeat-agent-0.1.1.jar`** (202 KB), installed on the Pi (`/opt/minecraft/server/plugins/`), Paper 26.2 / Java 25. Zero bundled dependencies (JDK + Paper API + the Gson/Log4j Paper already ships).
   - Collects: TPS, MSPT avg/p95/p99/max + slow ticks, heap, GC, threads, CPU, chunks/entities/tile entities per world, worst 10 chunks, chunk-generation rate, players + pings (hashed ids), host metrics from `/proc` and `/sys` (CPU, temp, RAM, swap, disk, disk and network I/O).
   - Sends hello / metrics (every 10 s) / events / snapshots; buffers to disk (bounded) when the API is down; backoff with jitter; honours remote config.
-  - Commands: `/tickdoctor status | snapshot | reload` (alias `/td`).
+  - Commands: `/mcheartbeat status | snapshot | reload` (alias `/td`).
 - **Ingest contract v1** frozen: zod schemas with size limits on every field (`packages/shared/src/contracts/ingest.ts`) + generated JSON Schema (`docs/contracts/ingest.schema.json`) that the plugin's tests validate against.
 - **Stub ingest API** (`apps/api/src/ingest/`): validates all four payloads, gzip with zip-bomb protection, per-IP and per-key rate limits, one summary log line per push, a debug endpoint to inspect what arrived. Dev-only settings are refused in production.
 - `ServerTelemetry.jar` moved to `plugins-disabled/` (not deleted; old 0.1.0 jar is there too).
@@ -25,19 +25,19 @@ Only through **Tailscale** (the Pi and the Mac are on different, isolated housin
 
 ## Design decisions worth knowing
 1. **Main-thread budget:** the plugin counts chunks and entities in slices of at most 0.2 ms per tick and continues next tick, never loads a chunk just to count it, and does everything else (HTTP, JSON, disk, host metrics, log parsing) on background threads.
-2. **Never block the server on the network:** after review, no lock is held during an HTTP request; `/tickdoctor status` and shutdown can't hang on a slow API (shutdown waits ≤ 3 s).
+2. **Never block the server on the network:** after review, no lock is held during an HTTP request; `/mcheartbeat status` and shutdown can't hang on a slow API (shutdown waits ≤ 3 s).
 3. **Bounded everywhere:** memory queue ≤ 8 MB, disk buffer ≤ 50 MB, every list capped; a corrupt buffer file (e.g. after a power cut) is deleted instead of blocking sending.
 4. **Privacy:** player ids = SHA-256 of a per-server secret salt + UUID (salt file 0600, never sent); exception messages scrubbed of IPs, UUIDs, online player names and `password=`-style secrets; JVM flags scrubbed of secrets and home paths.
 5. `plugin.yml` rather than the experimental `paper-plugin.yml` (commands in yml, simpler).
 
 ## Review and QA
-- **Reviewer** (Opus): 2 HIGH, both fixed in 0.1.1 and re-verified on the Pi: a lock held during HTTP could freeze the server on `/tickdoctor status` while the API was slow, and the memory queue could grow to ~170 MB. 7 MEDIUM, all fixed: corrupt buffer files blocked sending, slow catch-up, `/reload` stalling the main thread, scrubbing of exception messages, refusing plain http to public hosts, rate-limiting bad keys, and dev-only settings in production. Most LOWs fixed too (salt permissions, UTF-8 byte limits, home paths in flags).
+- **Reviewer** (Opus): 2 HIGH, both fixed in 0.1.1 and re-verified on the Pi: a lock held during HTTP could freeze the server on `/mcheartbeat status` while the API was slow, and the memory queue could grow to ~170 MB. 7 MEDIUM, all fixed: corrupt buffer files blocked sending, slow catch-up, `/reload` stalling the main thread, scrubbing of exception messages, refusing plain http to public hosts, rate-limiting bad keys, and dev-only settings in production. Most LOWs fixed too (salt permissions, UTF-8 byte limits, home paths in flags).
 - **QA** (Sonnet): plugin 86 tests, API 68, typecheck, lint, Playwright 67 (no Phase 1 regressions). Real Pi payloads saved as fixtures (`e2e/fixtures/pi-real/`) and validated against both the zod schemas and the JSON Schema, plus sanity checks. No bugs found.
 
 ## Gaps (honest)
 - **The idle Pi loads 0 chunks** (nobody online, no spawn chunks), so entity/chunk counting, worst chunks, slow ticks and player hashing have only been exercised on plugin-dev's local test server on the Mac, not on the Pi yet. Phase 4's lag scenarios will cover this.
 - **`throttled` is missing** from the Pi's host data: reading it needs `vcgencmd`, which the `minecraft` user can't use (not in the `video` group). Temperature works (from `/sys`).
-- **No console on the Pi** (no RCON, `StandardInput=null`, no tmux), so `/tickdoctor snapshot`, `/summon`, `/forceload` etc. can't be run yet. Phase 4 needs this.
+- **No console on the Pi** (no RCON, `StandardInput=null`, no tmux), so `/mcheartbeat snapshot`, `/summon`, `/forceload` etc. can't be run yet. Phase 4 needs this.
 
 ## Decisions for you
 1. **Console access for Phase 4** (all are system-level changes, so your call; none opens a port):

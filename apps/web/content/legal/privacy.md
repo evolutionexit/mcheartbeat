@@ -1,6 +1,6 @@
 ---
 title: Privacy policy
-description: Draft privacy policy for TickDoctor. Not legally reviewed. What personal data we process, why, for how long, and your rights.
+description: Draft privacy policy for MCHeartbeat. Not legally reviewed. What personal data we process, why, for how long, and your rights.
 ---
 
 > # DRAFT — not legally reviewed
@@ -19,12 +19,12 @@ The controller of your personal data is:
 - **TODO (Michel): legal name** (a private individual, or the company once one exists)
 - **TODO (Michel): postal address** (or the address of the person or company that will receive mail)
 - **TODO (Michel): SIRET / company number, if you are registered by then**
-- **Contact for privacy questions:** hello@tickdoctor.example (TODO: real address)
+- **Contact for privacy questions:** hello@mcheartbeat.com (TODO: real address)
 - **Data protection officer:** TODO (Michel): decide whether one is required (probably not at this size) and say "None appointed" if so.
 
-"TickDoctor" is the working name of the service. TODO: update when the final name is chosen.
+"MCHeartbeat" is the working name of the service. TODO: update when the final name is chosen.
 
-TickDoctor is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.
+MCHeartbeat is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.
 
 ## 2. What data we process
 
@@ -55,7 +55,7 @@ If you sign in with Discord or link it to your account, we store your **Discord 
 
 ### 2.5 Metrics, snapshots and events from your server
 
-The TickDoctor plugin sends performance data from your Minecraft server: tick times, memory, entity and chunk counts, host health (CPU, temperature, memory, swap, disk, network), the server software and its settings, JVM start flags (filtered: only standard options keep their values, other `-Dname=value` settings are sent as `-Dname=***`), the list of plugins with versions, world names, the busiest chunks (world and chunk coordinates), and events such as start, stop, crash, errors with stack traces and plugin changes.
+The MCHeartbeat plugin sends performance data from your Minecraft server: tick times, memory, entity and chunk counts, host health (CPU, temperature, memory, swap, disk, network), the server software and its settings, JVM start flags (filtered: only standard options keep their values, other `-Dname=value` settings are sent as `-Dname=***`), the list of plugins with versions, world names, the busiest chunks (world and chunk coordinates), and events such as start, stop, crash, errors with stack traces and plugin changes.
 
 **Player data.** The plugin **never sends IP addresses**. It sends **no player identifiers at all**, not even hashed ones: join and leave events carry only the number of players online, and ping samples carry only the values. The `privacy-mode` setting (`hashed` or `none`) is still accepted and currently makes no difference. Our servers keep the number of players online and the average ping. Error messages and similar free text are scrubbed twice, in the plugin and again on our server (IP addresses, UUIDs, `scheme://user:pass@` logins, `password`/`token`/`secret`/`key` values and home folder names are removed or shortened, and long hex strings are replaced with placeholders), and the plugin removes the names of players who are online. Names of players who are offline can't be recognised reliably, so an old error message could in rare cases contain one.
 
@@ -158,7 +158,7 @@ How to use them:
 
 - **Export (access and portability):** in the app, Account, "Export my data" downloads one JSON file with everything we hold about you and your servers, including your waitlist entry if there is one. It never includes password hashes, API key hashes or your decrypted webhook address.
 - **Deletion (erasure):** in the app, Account, "Delete my account" removes your account, all your servers and their data, your sessions, your Discord link, and any waitlist entry with your email, immediately and for good. Alert messages already posted in Discord stay in Discord (Discord is a separate controller). TODO (Michel): state how long deleted data may remain in backups.
-- If you can't sign in, write to hello@tickdoctor.example (TODO: real address). We answer within one month. We may ask you to confirm you own the account.
+- If you can't sign in, write to hello@mcheartbeat.com (TODO: real address). We answer within one month. We may ask you to confirm you own the account.
 - **Waitlist:** write to us and we remove your email address.
 - **Server data:** you can delete a server in its settings at any time.
 

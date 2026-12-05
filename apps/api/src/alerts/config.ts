@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { ALERT_DEFAULTS, type AlertConfig } from "@tickdoctor/shared";
+import { ALERT_DEFAULTS, type AlertConfig } from "@mcheartbeat/shared";
 import { rows, type Exec } from "../db/query.js";
 
 // alert_configs row ↔ AlertConfig (contract app-phase6.ts) + quiet hours.

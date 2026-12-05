@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ALERT_DEFAULTS, DISCORD_WEBHOOK_RE, type AlertConfig } from "@tickdoctor/shared";
+import { ALERT_DEFAULTS, DISCORD_WEBHOOK_RE, type AlertConfig } from "@mcheartbeat/shared";
 import { api, ApiError, friendlyError, type PutAlertConfig } from "@/lib/api";
 import { dateTime } from "@/lib/format";
 import { usePolled } from "@/lib/hooks";

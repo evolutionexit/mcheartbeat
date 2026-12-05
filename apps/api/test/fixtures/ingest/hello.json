@@ -42,7 +42,7 @@
       { "name": "world_the_end", "environment": "THE_END" }
     ],
     "plugins": [
-      { "name": "TickDoctor", "version": "0.1.0", "enabled": true },
+      { "name": "MCHeartbeat", "version": "0.1.0", "enabled": true },
       { "name": "spark", "version": "1.10.142", "enabled": true },
       { "name": "LuckPerms", "version": "5.5.17", "enabled": true }
     ],

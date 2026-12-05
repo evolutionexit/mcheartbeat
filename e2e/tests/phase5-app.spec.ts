@@ -25,7 +25,7 @@ test("onboarding: name server, key + snippet shown once, fake agent turns 'Waiti
     const boot = "b1111111-1111-4111-8111-111111111111";
     expect((await agentPost(request, key, "hello", helloBody(boot))).status()).toBe(200);
     expect((await agentPost(request, key, "metrics", metricsBody({}, boot))).status()).toBe(200);
-    await expect(page.getByText("Your server is talking to TickDoctor.")).toBeVisible({ timeout: 8000 });
+    await expect(page.getByText("Your server is talking to MCHeartbeat.")).toBeVisible({ timeout: 8000 });
     await expect(page.getByText("Connected")).toBeVisible();
     await page.getByRole("link", { name: /Open the dashboard/ }).click();
     await page.waitForURL(/\/app\/servers\/[0-9a-f-]{36}$/);
@@ -90,7 +90,7 @@ test("dashboard: live tiles, graphs with range picker, host panel hides unsent m
 
     // server info from hello
     await expect(page.getByRole("heading", { name: "Server info" })).toBeVisible();
-    for (const k of ["Software", "Minecraft version", "Java", "Plugins", "TickDoctor plugin"]) await expect(page.locator("dt", { hasText: k }).first()).toBeVisible();
+    for (const k of ["Software", "Minecraft version", "Java", "Plugins", "MCHeartbeat plugin"]) await expect(page.locator("dt", { hasText: k }).first()).toBeVisible();
   } finally {
     await ctx.close();
     dropUser(u.email);

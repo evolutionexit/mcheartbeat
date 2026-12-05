@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { sql } from "drizzle-orm";
-import type { RuleId } from "@tickdoctor/shared";
+import type { RuleId } from "@mcheartbeat/shared";
 import { main } from "../src/cli.js";
 import { events, incidentSnapshots, metricRollups1m, metricSamples, serverInfoHistory, servers } from "../src/db/schema.js";
 import { buildContext } from "../src/findings/context.js";

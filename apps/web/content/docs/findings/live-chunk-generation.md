@@ -1,6 +1,6 @@
 ---
 title: Live chunk generation
-description: What it means when the server lags while new land is being created, how TickDoctor spots it, and how to pre-generate the world or stop what loads chunks.
+description: What it means when the server lags while new land is being created, how MCHeartbeat spots it, and how to pre-generate the world or stop what loads chunks.
 ---
 
 # Live chunk generation

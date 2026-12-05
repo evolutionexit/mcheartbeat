@@ -34,7 +34,7 @@ export function IncidentsList({ id }: { id: string }) {
         <div>
           {demo && serverName ? <p className="text-sm font-semibold text-muted">{serverName}</p> : null}
           <h1 className="text-2xl font-bold tracking-tight">Incidents</h1>
-          <p className="mt-1 text-sm text-muted">An incident is a stretch of time when your server lagged. TickDoctor opens one when the server falls behind, saves a snapshot of that moment, and closes it when things are back to normal.</p>
+          <p className="mt-1 text-sm text-muted">An incident is a stretch of time when your server lagged. MCHeartbeat opens one when the server falls behind, saves a snapshot of that moment, and closes it when things are back to normal.</p>
         </div>
         <div role="group" aria-label="Filter incidents" className="inline-flex overflow-hidden rounded-md border border-line">
           {FILTERS.map((f) => (
@@ -64,7 +64,7 @@ export function IncidentsList({ id }: { id: string }) {
       ) : items.length === 0 ? (
         <EmptyState title={filter === "all" ? "No incidents yet. That's good news." : "No incidents match this filter"}
           action={filter === "all" ? undefined : <button type="button" className="btn btn-ghost btn-sm" onClick={() => setFilter("all")}>Show all incidents</button>}>
-          <p>{filter === "all" ? "Your server hasn't lagged since TickDoctor started watching. If it does, you'll find it here, with what changed and what to try." : "Try \"All\" to see everything."}</p>
+          <p>{filter === "all" ? "Your server hasn't lagged since MCHeartbeat started watching. If it does, you'll find it here, with what changed and what to try." : "Try \"All\" to see everything."}</p>
         </EmptyState>
       ) : (
         <ul className="space-y-3">

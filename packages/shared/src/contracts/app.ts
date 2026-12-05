@@ -264,7 +264,7 @@ export const createServerRequest = z.object({ name: serverName });
 export const agentSetup = z.object({
   apiKey: z.string(), // td_live_…, shown once
   keyPrefix: z.string(),
-  /** Ready-to-paste plugins/TickDoctor/config.yml lines: api-url (env AGENT_API_URL, default WEB_PUBLIC_URL) + api-key. */
+  /** Ready-to-paste plugins/MCHeartbeat/config.yml lines: api-url (env AGENT_API_URL, default WEB_PUBLIC_URL) + api-key. */
   configSnippet: z.string(),
   downloadUrl: z.string(), // "/downloads/agent/latest.jar"
   agentVersion: z.string(), // e.g. "0.1.2"
@@ -388,6 +388,6 @@ export const changePasswordRequest = z.object({
 
 /**
  * GET /downloads/agent/latest.jar → the newest agent jar (public, no auth), served from AGENT_JAR_DIR (the newest
- * tickdoctor-agent-<semver>.jar by version), Content-Disposition attachment with the versioned file name,
+ * mcheartbeat-agent-<semver>.jar by version), Content-Disposition attachment with the versioned file name,
  * plus header X-Agent-Version. 404 not_found when no jar exists.
  */

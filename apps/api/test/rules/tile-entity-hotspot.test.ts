@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import type { SnapshotPayload } from "@tickdoctor/shared";
+import type { SnapshotPayload } from "@mcheartbeat/shared";
 import { tileEntityHotspot } from "../../src/rules/tile-entity-hotspot.js";
 import { MIN, T0, assertValid, baselineOf, handCtx, healthyM, minuteSample, rawSeries } from "./helpers.js";
 

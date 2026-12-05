@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import type { MetricName, MetricsResponse } from "@tickdoctor/shared";
+import type { MetricName, MetricsResponse } from "@mcheartbeat/shared";
 import type { Db } from "../db/client.js";
 
 // Metrics read helpers (contracts §5.4). The routes live in routes/servers.ts (session + owner).

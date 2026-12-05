@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { eq, sql } from "drizzle-orm";
-import { createdServerResponse, publicStatus, statusPageSettings } from "@tickdoctor/shared";
+import { createdServerResponse, publicStatus, statusPageSettings } from "@mcheartbeat/shared";
 import { incidents, metricRollups1h, metricRollups1m, servers } from "../src/db/schema.js";
 import { FixedWindowLimiter } from "../src/middleware/rate-limit.js";
 import { createLimiters } from "../src/app.js";
@@ -94,7 +94,7 @@ describe("GET/PUT /api/servers/:id/status-page", () => {
   it("slug rules: shape and reserved → 400 fields.slug; upper case is lower-cased", async () => {
     const { client } = await verifiedUser(h);
     const { server } = await newServer(client);
-    for (const slug of ["ab", "-abc", "abc-", "a--b", "has space", "ünïcode", "a".repeat(41), "under_score", "", "admin", "API", "tickdoctor", "minecraft"]) {
+    for (const slug of ["ab", "-abc", "abc-", "a--b", "has space", "ünïcode", "a".repeat(41), "under_score", "", "admin", "API", "mcheartbeat", "minecraft"]) {
       const res = await put(client, server.id, settingsBody({ slug }));
       expect(res.status, slug).toBe(400);
       const body = await res.json();
@@ -109,7 +109,7 @@ describe("GET/PUT /api/servers/:id/status-page", () => {
   it("L6: brand words as the first or last slug part are reserved; in the middle they are fine", async () => {
     const { client } = await verifiedUser(h);
     const { server } = await newServer(client);
-    for (const slug of ["tickdoctor-status", "mojang-official", "minecraft-server", "my-minecraft", "status-tickdoctor", "official-mojang"]) {
+    for (const slug of ["mcheartbeat-status", "mojang-official", "minecraft-server", "my-minecraft", "status-mcheartbeat", "official-mojang"]) {
       const res = await put(client, server.id, settingsBody({ slug }));
       expect(res.status, slug).toBe(400);
       expect((await res.json()).error.fields.slug, slug).toMatch(/reserved/);

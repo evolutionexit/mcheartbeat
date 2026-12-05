@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PASSWORD_MIN, brand } from "@tickdoctor/shared";
+import { PASSWORD_MIN, brand } from "@mcheartbeat/shared";
 import { api, ApiError, downloadAccountExport, friendlyError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { own } from "@/lib/own";
@@ -21,7 +21,7 @@ const COPY = {
 };
 
 const ACCOUNT_ERRORS: Record<string, string> = {
-  discord_in_use: "That Discord account is already linked to a different TickDoctor account. Log in there and unlink it first, or use another Discord account.",
+  discord_in_use: "That Discord account is already linked to a different MCHeartbeat account. Log in there and unlink it first, or use another Discord account.",
   discord_failed: "Linking Discord didn't work. Please try again.",
 };
 

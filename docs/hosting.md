@@ -1,10 +1,10 @@
 # Hosting options (Phase 8, 2026-11-13)
 
-Nothing is deployed. This compares three ways to run TickDoctor once Michel decides. Prices are rough monthly
+Nothing is deployed. This compares three ways to run MCHeartbeat once Michel decides. Prices are rough monthly
 figures from public price lists as known in late 2026 — **check current prices before deciding**. EU hosting is
 preferred (GDPR, French business, customers in Europe).
 
-## What TickDoctor needs
+## What MCHeartbeat needs
 - 4 containers: Caddy (TLS), web (Next.js), api (Node), Postgres 17 — `docker-compose.prod.yml` runs them all on one machine.
 - Resources for the first ~100 servers: 2 vCPU, 4 GB RAM, 40–80 GB disk. Each monitored server sends a small batch every 10 s
   (~8,600 requests/day); raw samples are the main disk user (kept 1–7 days by plan, then rolled up).
@@ -45,7 +45,7 @@ preferred (GDPR, French business, customers in Europe).
 | Email provider + domain | 1–16 |
 
 - **Pros:** almost free; good for a handful of friendly testers.
-- **Cons:** home internet and power outages = TickDoctor outages (and servers buffer meanwhile); the Pi already runs the Wi-Fi AP, WireGuard and the test Minecraft server; SD/NVMe wear from Postgres writes; exposing a home machine to the internet; not suitable for paying customers.
+- **Cons:** home internet and power outages = MCHeartbeat outages (and servers buffer meanwhile); the Pi already runs the Wi-Fi AP, WireGuard and the test Minecraft server; SD/NVMe wear from Postgres writes; exposing a home machine to the internet; not suitable for paying customers.
 
 ## Recommendation
 Start with **Option A** in France or Germany (e.g. a Scaleway or Hetzner VPS, ~€10/month all-in), with nightly encrypted off-site backups and an EU email provider. Move to B only when one machine isn't enough or uptime needs to be guaranteed. Use C, if at all, only for a private beta before the domain exists.
@@ -55,13 +55,13 @@ Final name + domain, real contact email, legal pages reviewed (no longer drafts)
 
 ## Backups (age, public-key encryption)
 
-- **What:** the `backup` service runs `backup/backup.sh` nightly: `pg_dump | gzip | age -r $BACKUP_AGE_RECIPIENT` into `backups/tickdoctor-YYYY-MM-DD.sql.gz.age` (mode 600, directory 700), keeps about 14 days, deletes old files only after a successful backup. age gives authenticated encryption (ChaCha20-Poly1305): a modified file fails to decrypt, it is never silently accepted.
+- **What:** the `backup` service runs `backup/backup.sh` nightly: `pg_dump | gzip | age -r $BACKUP_AGE_RECIPIENT` into `backups/mcheartbeat-YYYY-MM-DD.sql.gz.age` (mode 600, directory 700), keeps about 14 days, deletes old files only after a successful backup. age gives authenticated encryption (ChaCha20-Poly1305): a modified file fails to decrypt, it is never silently accepted.
 - **Key custody:** the server holds only the PUBLIC key (`BACKUP_AGE_RECIPIENT=age1...` in `.env.prod`), so a compromised server cannot read old backups. Generate the pair on your own machine, not the server: `age-keygen -o backup-identity.txt` (install: `brew install age` or `apt install age`). Keep `backup-identity.txt` (the `AGE-SECRET-KEY-...` line) offline in at least two places (password manager entry plus paper or USB). Lose it and every backup is unreadable. To rotate: generate a new pair, change the variable, `docker compose ... up -d backup`; keep the old identity for as long as old backups exist.
 - **Verification without the key:** the server cannot decrypt, so the script checks the plaintext stream while encrypting (complete gzip, pg_dump's "dump complete" marker at the end, age header, non-empty) before moving the file into place. A real restore drill is still the only full proof: do one after setup and then each quarter.
 - **Restore** (on a machine that has the identity file; copy the `.age` file from `backups/` or object storage):
 
   ```
-  age -d -i backup-identity.txt tickdoctor-2026-11-14.sql.gz.age | gunzip > restore.sql
+  age -d -i backup-identity.txt mcheartbeat-2026-11-14.sql.gz.age | gunzip > restore.sql
   # into an empty database (stop api/web first if restoring over production):
   docker compose -f docker-compose.prod.yml --env-file .env.prod exec -T postgres psql -U "$POSTGRES_USER" -d postgres -c 'create database restored'
   docker compose -f docker-compose.prod.yml --env-file .env.prod exec -T postgres psql -U "$POSTGRES_USER" -d restored < restore.sql

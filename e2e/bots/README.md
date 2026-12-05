@@ -1,4 +1,4 @@
-# TickDoctor simulated players (mineflayer)
+# MCHeartbeat simulated players (mineflayer)
 
 Headless bots that join the Paper test server to produce real player-count, ping, join/leave and chunk-load data. Standalone package (not in the pnpm workspace).
 
@@ -25,7 +25,7 @@ Bots: `TDBot01`..., offline auth, `version: "26.1"` (mineflayer 4.39.0 maximum; 
 
 ## Output
 - stdout: one UTC-timestamped line per event (`joined`, `left`, `kicked reason=...`, `error`, `reconnect`, `death`) and a `summary online=N/M avgPing=...` every 30 s.
-- `out/<scenario>-<timestamp>.json` (gitignored): per bot `sessions[{joinedAt,leftAt}]`, `kicks`, `errors`, `reconnects`. Ground truth to compare with what TickDoctor recorded.
+- `out/<scenario>-<timestamp>.json` (gitignored): per bot `sessions[{joinedAt,leftAt}]`, `kicks`, `errors`, `reconnects`. Ground truth to compare with what MCHeartbeat recorded.
 - SIGINT/SIGTERM (Ctrl-C) and normal end: every bot calls `quit()` (clean leave events), the JSON is written, then the process exits. Do not `kill -9`.
 
 ## Safety notes

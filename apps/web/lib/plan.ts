@@ -1,4 +1,4 @@
-import type { SessionUser } from "@tickdoctor/shared";
+import type { SessionUser } from "@mcheartbeat/shared";
 
 export const PLAN_NAMES = { free: "Free", pro: "Pro", network: "Network" } as const;
 

@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { serverListResponse, agentSetup, firstDataResponse } from "@tickdoctor/shared";
+import type { serverListResponse, agentSetup, firstDataResponse } from "@mcheartbeat/shared";
 
 export type ServerListResponse = z.infer<typeof serverListResponse>;
 export type AgentSetup = z.infer<typeof agentSetup>;

@@ -1,5 +1,5 @@
 // Shared helpers for the rules. Pure functions only (no DB, clock or network).
-import { DETECTOR, type FindingEvidence, type MetricName } from "@tickdoctor/shared";
+import { DETECTOR, type FindingEvidence, type MetricName } from "@mcheartbeat/shared";
 import type { Rule, RuleContext, RuleFinding, RuleSample } from "./types.js";
 
 export const KB = 1024;

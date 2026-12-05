@@ -1,4 +1,4 @@
-import { worldToDimension } from "@tickdoctor/shared";
+import { worldToDimension } from "@mcheartbeat/shared";
 
 /** Teleport command for a chunk. "~" keeps the player's height. Unknown world names can't be targeted with /execute in. */
 export function chunkTp(world: string, cx: number, cz: number): { command: string; note: string | null } {

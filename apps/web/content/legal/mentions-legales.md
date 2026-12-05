@@ -1,6 +1,6 @@
 ---
 title: Mentions légales
-description: "Projet de mentions légales de TickDoctor (brouillon, non vérifié juridiquement) : éditeur, hébergeur, contact et propriété intellectuelle."
+description: "Projet de mentions légales de MCHeartbeat (brouillon, non vérifié juridiquement) : éditeur, hébergeur, contact et propriété intellectuelle."
 ---
 
 > # BROUILLON : non vérifié juridiquement (DRAFT — not legally reviewed)
@@ -14,7 +14,7 @@ Dernière mise à jour : 13 novembre 2026 (brouillon).
 
 ## Éditeur du site
 
-TickDoctor (nom provisoire) est édité par :
+MCHeartbeat (nom provisoire) est édité par :
 
 - **TODO (Michel) : nom et prénom** (si tu es un particulier), ou **dénomination sociale et forme juridique** (si une société ou une micro-entreprise existe).
 - **TODO (Michel) : adresse postale.**
@@ -22,7 +22,7 @@ TickDoctor (nom provisoire) est édité par :
 - **TODO (Michel) : numéro SIRET / SIREN**, s'il existe (inscription de l'activité à faire avant tout paiement : micro-entreprise, par exemple). Si le site n'est pas encore une activité professionnelle, écrire « Sans objet » et le dire clairement.
 - **TODO (Michel) : numéro de TVA intracommunautaire**, s'il existe, sinon retirer la ligne.
 - **TODO (Michel) : capital social**, uniquement si une société est créée.
-- **Courriel :** hello@tickdoctor.example (TODO : adresse réelle).
+- **Courriel :** hello@mcheartbeat.com (TODO : adresse réelle).
 - **Téléphone :** TODO (Michel) : obligatoire pour un professionnel (ou un autre moyen de contact rapide et direct, par exemple un formulaire).
 
 ## Directeur de la publication
@@ -42,17 +42,17 @@ Pendant la phase de développement, le service tourne sur du matériel personnel
 
 ## Contact
 
-Pour toute question sur le site ou le service : hello@tickdoctor.example (TODO : adresse réelle).
+Pour toute question sur le site ou le service : hello@mcheartbeat.com (TODO : adresse réelle).
 
 Pour toute question sur vos données personnelles, voir la [politique de confidentialité](/legal/privacy). Vous pouvez aussi saisir la CNIL (cnil.fr).
 
 ## Propriété intellectuelle
 
-Le site, son design, ses textes, le plugin TickDoctor et la marque TickDoctor (nom provisoire) appartiennent à l'éditeur ou à ses concédants. Toute reproduction ou réutilisation sans autorisation est interdite, sauf exception prévue par la loi. TODO (Michel) : préciser la licence du plugin (propriétaire, source disponible ou open source) et vérifier la disponibilité du nom (« LagDoctor » existe déjà ; faire une recherche d'antériorité, par exemple auprès de l'INPI, avant de garder un nom).
+Le site, son design, ses textes, le plugin MCHeartbeat et la marque MCHeartbeat (nom provisoire) appartiennent à l'éditeur ou à ses concédants. Toute reproduction ou réutilisation sans autorisation est interdite, sauf exception prévue par la loi. TODO (Michel) : préciser la licence du plugin (propriétaire, source disponible ou open source) et vérifier la disponibilité du nom (« LagDoctor » existe déjà ; faire une recherche d'antériorité, par exemple auprès de l'INPI, avant de garder un nom).
 
 ## Marque Minecraft
 
-TickDoctor n'est pas un produit officiel de Minecraft. Il n'est ni approuvé par Mojang ou Microsoft, ni associé à eux. « Minecraft » est une marque de Mojang AB.
+MCHeartbeat n'est pas un produit officiel de Minecraft. Il n'est ni approuvé par Mojang ou Microsoft, ni associé à eux. « Minecraft » est une marque de Mojang AB.
 
 ## Données personnelles et cookies
 

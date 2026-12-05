@@ -11,7 +11,7 @@ import {
   type MetricSample,
   type MetricsPayload,
   type SnapshotPayload,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 import type { Db } from "../db/client.js";
 import type { ZodError, ZodTypeAny } from "zod";
 import type { ClientIpResolver } from "../middleware/client-ip.js";

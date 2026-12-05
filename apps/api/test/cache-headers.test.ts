@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createdServerResponse } from "@tickdoctor/shared";
+import { createdServerResponse } from "@mcheartbeat/shared";
 import { makeHarness, verifiedUser } from "./app-helpers.js";
 import { freshIp, handle, resetStorage } from "./helpers.js";
 

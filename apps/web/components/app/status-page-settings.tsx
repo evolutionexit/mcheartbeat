@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { RESERVED_SLUGS, STATUS_SLUG_RE, STATUS_THEMES, brand, plans, type StatusPageSettings as Settings } from "@tickdoctor/shared";
+import { RESERVED_SLUGS, STATUS_SLUG_RE, STATUS_THEMES, brand, plans, type StatusPageSettings as Settings } from "@mcheartbeat/shared";
 import { api, ApiError, friendlyError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { usePolled } from "@/lib/hooks";
@@ -19,7 +19,7 @@ const toDraft = (s: Settings): Draft => {
 const THEME_LABEL = { auto: "Match the visitor's device", dark: "Always dark", light: "Always light" } as const;
 
 // Mirrors apps/api/src/status-pages/settings.ts: brand words are reserved as the first or last hyphen-separated part.
-const BRAND_TOKENS = new Set(["tickdoctor", "mojang", "minecraft", brand.name.toLowerCase().replace(/[^a-z0-9]/g, "")]);
+const BRAND_TOKENS = new Set(["mcheartbeat", "mojang", "minecraft", brand.name.toLowerCase().replace(/[^a-z0-9]/g, "")]);
 
 export function slugProblem(slug: string): string {
   if (!STATUS_SLUG_RE.test(slug))
@@ -140,10 +140,10 @@ function ShowCard({ draft, canHide, set }: { draft: Draft; canHide: boolean; set
         ))}
         <li className="flex items-center justify-between gap-4 py-3">
           <div>
-            <p className="text-sm font-medium" id="sp-hide">Hide “Monitored with TickDoctor”</p>
+            <p className="text-sm font-medium" id="sp-hide">Hide “Monitored with MCHeartbeat”</p>
             <p className="text-sm text-muted">
               {canHide ? "Remove the line at the bottom of the page and on the badge." : (
-                <>Free pages always show “Monitored with TickDoctor”. Pro and Network plans can hide it. <Link href="/pricing" className="text-accent-text underline underline-offset-2">See plans</Link>.</>
+                <>Free pages always show “Monitored with MCHeartbeat”. Pro and Network plans can hide it. <Link href="/pricing" className="text-accent-text underline underline-offset-2">See plans</Link>.</>
               )}
             </p>
           </div>

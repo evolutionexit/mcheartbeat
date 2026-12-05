@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { DOCS_PAGES, RULE_IDS } from "@tickdoctor/shared";
+import { DOCS_PAGES, RULE_IDS } from "@mcheartbeat/shared";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {

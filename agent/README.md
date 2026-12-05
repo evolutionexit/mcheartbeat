@@ -1,6 +1,6 @@
-# TickDoctor agent (Paper plugin)
+# MCHeartbeat agent (Paper plugin)
 
-Measures why a Paper server lags and sends it to the TickDoctor API. Target: **Paper 26.2 (build 83+), Java 25**.
+Measures why a Paper server lags and sends it to the MCHeartbeat API. Target: **Paper 26.2 (build 83+), Java 25**.
 Contract: `packages/shared/src/contracts/ingest.ts` → `docs/contracts/ingest.schema.json` (see `docs/contracts.md` §1).
 
 ## Build
@@ -9,35 +9,35 @@ Contract: `packages/shared/src/contracts/ingest.ts` → `docs/contracts/ingest.s
 cd agent
 export JAVA_HOME=~/.local/jdk/current     # any JDK 25
 ./gradlew build                            # compiles, runs the tests, builds the jar
-# → build/libs/tickdoctor-agent-0.1.6.jar
+# → build/libs/mcheartbeat-agent-0.1.6.jar
 ```
 
 No dependencies are bundled: the plugin only uses the JDK, the Paper API, Gson (ships with Paper) and Log4j (ships with Paper).
 The tests validate payloads built by the real serializers against `docs/contracts/ingest.schema.json`, so re-run them after
-any contract change (`pnpm --filter @tickdoctor/shared gen:schema` first).
+any contract change (`pnpm --filter @mcheartbeat/shared gen:schema` first).
 
 Optional: validate request bodies captured from a real server. Point the agent at a stub API that saves each decompressed
 body as `NNNN-<kind>.json` (kind = hello, metrics, events, snapshot), then run
-`TICKDOCTOR_BODIES=/path/to/bodies ./gradlew test`.
+`MCHEARTBEAT_BODIES=/path/to/bodies ./gradlew test`.
 
 ## Install
 
-1. Copy the jar into `plugins/`, start the server once. It creates `plugins/TickDoctor/config.yml`.
+1. Copy the jar into `plugins/`, start the server once. It creates `plugins/MCHeartbeat/config.yml`.
 2. Set `api-key` (and `api-url` if the API isn't on `http://localhost:4000`).
-3. `/tickdoctor reload` (or restart). The log says `collecting every 10 s, sending to …`.
+3. `/mcheartbeat reload` (or restart). The log says `collecting every 10 s, sending to …`.
 
 ### API keys
 
 Each server has its own key, `td_live_<base62>` (shown once in the dashboard when the server is created or the key is rotated).
 
 - **Empty or placeholder key** (`""`, `td_live_xxx`, `your-api-key`, `<…>`, …): one warning on enable/reload
-  ("set api-key in plugins/TickDoctor/config.yml — get one from your TickDoctor dashboard") and the plugin stays idle: no collectors, no
-  main-thread work, no sending, nothing buffered. `/tickdoctor status` says `idle — set api-key …`.
+  ("set api-key in plugins/MCHeartbeat/config.yml — get one from your MCHeartbeat dashboard") and the plugin stays idle: no collectors, no
+  main-thread work, no sending, nothing buffered. `/mcheartbeat status` says `idle — set api-key …`.
 - **Key not starting with `td_live_`**: one warning, then it is tried anyway (the API decides).
 - **401 `invalid_key` / `revoked_key`**: sending stops (one loud log block, the disk buffer stays bounded by
-  `buffer-max-mb`), status shows `stopped: invalid/revoked key (<error>) — run /tickdoctor reload after fixing config`.
+  `buffer-max-mb`), status shows `stopped: invalid/revoked key (<error>) — run /mcheartbeat reload after fixing config`.
 
-## Configure (`plugins/TickDoctor/config.yml`)
+## Configure (`plugins/MCHeartbeat/config.yml`)
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -49,17 +49,17 @@ Each server has its own key, `td_live_<base62>` (shown once in the dashboard whe
 | `buffer-max-mb` | `50` | On-disk buffer for when the API is unreachable; oldest batches dropped first. |
 | `debug-log-payloads` | `false` | Logs one line per request (size, status, gist), never the JSON. |
 
-Remote changes from the API (interval, threshold) last until the next restart or `/tickdoctor reload`.
+Remote changes from the API (interval, threshold) last until the next restart or `/mcheartbeat reload`.
 
 ## Commands
 
-Permission `tickdoctor.admin` (op by default). Alias `/td`.
+Permission `mcheartbeat.admin` (op by default). Alias `/td`.
 
-- `/tickdoctor status`: connection state, last push, buffer size, the agent's own overhead, age of the entity/chunk counts. An extra `Losses: …` line appears only when something was dropped (memory-dropped batches, corrupt buffer lines, dropped events, dropped log lines, disk write failures).
-- `/tickdoctor snapshot`: collect a snapshot now (at most one per 2 minutes, like the API).
-- `/tickdoctor reload`: re-read config.yml and restart the agent (sends the buffer first).
+- `/mcheartbeat status`: connection state, last push, buffer size, the agent's own overhead, age of the entity/chunk counts. An extra `Losses: …` line appears only when something was dropped (memory-dropped batches, corrupt buffer lines, dropped events, dropped log lines, disk write failures).
+- `/mcheartbeat snapshot`: collect a snapshot now (at most one per 2 minutes, like the API).
+- `/mcheartbeat reload`: re-read config.yml and restart the agent (sends the buffer first).
 
-## Files in `plugins/TickDoctor/`
+## Files in `plugins/MCHeartbeat/`
 
 `buffer/` (unsent batches,
 `<seq>.<kind>.jsonl`), `plugins.json` (last plugin list, for `plugins_changed`), `running.marker` (exists while running;
@@ -96,7 +96,7 @@ top 5 frames, folded by stack hash with `count`; message and frames have IPs, UU
 **snapshot**: a full sample from a fresh world pass, all entity/block-entity types per world, top 50 chunks per world with
 per-type counts, top 20 threads by CPU in the last window, and the last 5 minutes of events. Triggered by the threshold
 (not in the first 60 s after start; re-arms after 30 s below the threshold, at most every 5 min), by
-`/tickdoctor snapshot`, or by the API (`config.requestSnapshot`).
+`/mcheartbeat snapshot`, or by the API (`config.requestSnapshot`).
 
 ## How it stays light
 
@@ -139,11 +139,11 @@ JDK HttpClient, gzip, `Authorization: Bearer`. Memory first; on failure everythi
 which is drained oldest-first once the API answers again (merging batches of the same kind up to 60 samples / 500 events,
 skipping files of other kinds, ≤ 900 KB UTF-8 JSON,
 ≥ 2.1 s between requests to stay under the ~30 req/min limit). Backoff 5 s → 5 min (±20 % jitter); 429 waits
-`retryAfterSeconds`; 401 stops sending (loud log, data keeps buffering) until the key is fixed and `/tickdoctor reload`;
+`retryAfterSeconds`; 401 stops sending (loud log, data keeps buffering) until the key is fixed and `/mcheartbeat reload`;
 400 drops the batch; 402 keeps buffering with backoff; 413 halves the batch (a single oversized item is dropped).
 While the disk buffer is non-empty, new data goes straight to disk behind it; the memory queue is capped at 8 MB (spills to
 disk beyond). Unreadable buffer files are discarded and corrupt lines dropped individually. No lock is held during a
-request, so `/tickdoctor status` never waits on the network; `/tickdoctor reload` flushes and restarts on a worker thread.
+request, so `/mcheartbeat status` never waits on the network; `/mcheartbeat reload` flushes and restarts on a worker thread.
 On shutdown it tries to deliver what is in memory if the API was reachable (whole shutdown capped at 3 s); the rest is
 sent after restart.
 

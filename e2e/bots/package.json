@@ -1,5 +1,5 @@
 {
-  "name": "@tickdoctor/bots",
+  "name": "@mcheartbeat/bots",
   "private": true,
   "type": "module",
   "scripts": { "dry": "node run.mjs ramp --dry-run" },

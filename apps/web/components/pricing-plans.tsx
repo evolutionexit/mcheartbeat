@@ -1,6 +1,6 @@
 "use client";
 
-import { brand, plans, type Plan, type PlanId } from "@tickdoctor/shared";
+import { brand, plans, type Plan, type PlanId } from "@mcheartbeat/shared";
 import { useEffect, useId, useRef, useState } from "react";
 import { WaitlistForm } from "./waitlist-form";
 

@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { sql } from "drizzle-orm";
-import { createdServerResponse, findingDetailResponse, findingsListResponse, incidentDetail } from "@tickdoctor/shared";
+import { createdServerResponse, findingDetailResponse, findingsListResponse, incidentDetail } from "@mcheartbeat/shared";
 import { findingIncidents, findings, incidentSnapshots, incidents, serverInfoHistory } from "../src/db/schema.js";
 import { configureLimits } from "../src/limits.js";
 import { fixture, handle, resetStorage } from "./helpers.js";

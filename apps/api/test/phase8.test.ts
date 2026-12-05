@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { sql } from "drizzle-orm";
-import { AUTH_LIMITS, SESSION_COOKIE, createdServerResponse, serverListResponse, sessionUser, statusPageSettings } from "@tickdoctor/shared";
+import { AUTH_LIMITS, SESSION_COOKIE, createdServerResponse, serverListResponse, sessionUser, statusPageSettings } from "@mcheartbeat/shared";
 import { AlertDispatcher } from "../src/alerts/dispatcher.js";
 import { exportStream } from "../src/account/export.js";
 import { main } from "../src/cli.js";
@@ -150,7 +150,7 @@ describe("BETA_ALL_PRO: env + effective plan", () => {
         if (statSync(p).isDirectory()) walk(p);
         else if (p.endsWith(".ts") && !p.endsWith("/limits.ts")) {
           const src = readFileSync(p, "utf8");
-          if (/\bplans\s*(\[|\.(free|pro|network)\b)/.test(src) || /import\s*\{[^}]*\bplans\b[^}]*\}\s*from\s*"@tickdoctor\/shared"/.test(src)) offenders.push(p);
+          if (/\bplans\s*(\[|\.(free|pro|network)\b)/.test(src) || /import\s*\{[^}]*\bplans\b[^}]*\}\s*from\s*"@mcheartbeat\/shared"/.test(src)) offenders.push(p);
         }
       }
     };
@@ -240,7 +240,7 @@ describe("GET /api/account/export", () => {
     const res = await r.client.get("/api/account/export");
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toMatch(/^application\/json/);
-    expect(res.headers.get("content-disposition")).toMatch(/^attachment; filename="tickdoctor-export-\d{4}-\d{2}-\d{2}\.json"$/);
+    expect(res.headers.get("content-disposition")).toMatch(/^attachment; filename="mcheartbeat-export-\d{4}-\d{2}-\d{2}\.json"$/);
     expect(res.headers.get("cache-control")).toBe("no-store");
     const text = await res.text();
     const doc = JSON.parse(text);
@@ -406,7 +406,7 @@ describe("GET /api/account/export: concurrency cap, timeouts, client abort", () 
     for (let i = 0; i < 5; i++) {
       const res = await u!.client.req("HEAD", "/api/account/export");
       expect(res.status).toBe(200);
-      expect(res.headers.get("content-disposition")).toMatch(/^attachment; filename="tickdoctor-export-/);
+      expect(res.headers.get("content-disposition")).toMatch(/^attachment; filename="mcheartbeat-export-/);
     }
     // Both slots are still free and u's 3/hour budget is untouched.
     const [a, b] = [await x!.client.get("/api/account/export"), await y!.client.get("/api/account/export")];

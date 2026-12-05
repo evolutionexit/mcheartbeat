@@ -1,4 +1,4 @@
-import { DETECTOR, type Incident } from "@tickdoctor/shared";
+import { DETECTOR, type Incident } from "@mcheartbeat/shared";
 
 // Pure incident state machine (contracts §6.1), shared by the live detector (raw samples, state persisted in
 // server_analysis_state + the open incident row) and the backfill (raw samples and/or 1-min rollups, state in

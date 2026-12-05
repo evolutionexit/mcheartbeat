@@ -75,7 +75,7 @@ describe("seed", () => {
     await wipeDemo(handle.db);
     const [n] = await q(sql`select count(*)::int as n from servers where id in (${DEMO_SERVERS.pi.id}, ${DEMO_SERVERS.smp.id})`);
     expect(n!.n).toBe(0);
-    const [u] = await q(sql`select count(*)::int as n from users where email = 'demo@tickdoctor.local'`);
+    const [u] = await q(sql`select count(*)::int as n from users where email = 'demo@mcheartbeat.local'`);
     expect(u!.n).toBe(0);
     const [mine] = await q(sql`select count(*)::int as n from metric_samples where server_id = ${other}`);
     expect(mine!.n).toBe(1);

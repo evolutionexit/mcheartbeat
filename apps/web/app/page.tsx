@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 import { Faq, type FaqItem } from "@/components/faq";
 import { FindingCard } from "@/components/finding-card";
 import { Section } from "@/components/section";

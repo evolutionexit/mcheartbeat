@@ -17,7 +17,7 @@ test.skip(!PI_AGENT_KEY || !DEV_ADMIN_TOKEN, "PI_AGENT_KEY / DEV_ADMIN_TOKEN not
 test.beforeEach(({}, ti) => { test.skip(ti.project.name !== "desktop", "API tests run once (desktop project)"); });
 
 const dc = (args: string[]) => execFileSync("docker", ["compose", ...args], { cwd: repo, encoding: "utf8" });
-const sql = (q: string) => dc(["exec", "-T", "postgres", "psql", "-U", "tickdoctor", "-tAc", q]).trim();
+const sql = (q: string) => dc(["exec", "-T", "postgres", "psql", "-U", "mcheartbeat", "-tAc", q]).trim();
 const admin = { Authorization: `Bearer ${DEV_ADMIN_TOKEN}` };
 
 const SAMPLES = 24; // 4 full minutes of 10 s samples
@@ -27,7 +27,7 @@ let key = "";
 let bootId = randomUUID();
 let base = 0; // minute-aligned start of the first sample
 let sent: { ts: string; entities: number }[] = [];
-let email = "qa@tickdoctor.local";
+let email = "qa@mcheartbeat.local";
 let cleaned = false;
 
 const env = (body: any, payload: any) => ({ ...body, sentAt: new Date().toISOString(), bootId, payload });

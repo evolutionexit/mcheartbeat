@@ -1,11 +1,11 @@
 ---
 title: Changelog
-description: What changed in TickDoctor and when, in plain words. Newest first.
+description: What changed in MCHeartbeat and when, in plain words. Newest first.
 ---
 
 # Changelog
 
-TickDoctor is in early access. Entries are newest first.
+MCHeartbeat is in early access. Entries are newest first.
 
 ## 14 November 2026: plugin 0.1.6
 
@@ -17,8 +17,8 @@ TickDoctor is in early access. Entries are newest first.
 - **Stricter filtering of Java start flags.** Standard options (`-Xmx`, `-XX:…` and similar) are sent as before. Every other `-Dname=value` is sent as `-Dname=***`. Flags that load agents, classpaths or jars, and flags containing a home folder, are not sent.
 - **Stricter cleaning of error text.** IP addresses, UUIDs, logins inside URLs, `password`/`token`/`secret`/`key` values and home folder names are removed in the plugin, and again on our server.
 - **Reliability fixes.** If the address of an `http://` API can't be looked up right now, the plugin keeps retrying instead of stopping. It shuts down cleanly, and its crash-detection heartbeat keeps running while the server is idle.
-- **Quieter console.** Plugin log lines no longer start with a second "TickDoctor: ", for example `[TickDoctor] collecting every 10 s, …`.
-- **`/tickdoctor status` shows losses.** A `Losses: …` line appears only when something was dropped (data, damaged buffer lines, events, log lines or failed disk writes).
+- **Quieter console.** Plugin log lines no longer start with a second "MCHeartbeat: ", for example `[MCHeartbeat] collecting every 10 s, …`.
+- **`/mcheartbeat status` shows losses.** A `Losses: …` line appears only when something was dropped (data, damaged buffer lines, events, log lines or failed disk writes).
 
 ## 13 November 2026: export, delete and Pro for everyone
 
@@ -29,7 +29,7 @@ TickDoctor is in early access. Entries are newest first.
 
 ## 13 November 2026: status pages, docs and a demo
 
-- **Public status pages.** Switch one on for a server and share a link that shows whether it is operational, degraded, lagging or offline, plus (if you choose) player count, uptime over 1, 7 and 30 days, and recent incidents. A page is **off by default**, shows nothing private, and looks the same as a missing page when it is switched off. Free pages show "Monitored with TickDoctor"; on Pro and Network you can hide it.
+- **Public status pages.** Switch one on for a server and share a link that shows whether it is operational, degraded, lagging or offline, plus (if you choose) player count, uptime over 1, 7 and 30 days, and recent incidents. A page is **off by default**, shows nothing private, and looks the same as a missing page when it is switched off. Free pages show "Monitored with MCHeartbeat"; on Pro and Network you can hide it.
 - **Status badge.** A small image you can put in your Discord, README or website.
 - **Demo.** Look around a read-only example server without signing up.
 - **Documentation.** An install guide, every plugin option, a data and privacy page, troubleshooting, an FAQ, and a page for each of the 11 findings.
@@ -52,7 +52,7 @@ TickDoctor is in early access. Entries are newest first.
 
 ## 9 November 2026: the plugin, storage and the first findings
 
-- **Plugin 0.1.** Measures ticks, memory, entities, chunks and (on Linux) host health, and sends them to TickDoctor. Player ids are hashed by default and IP addresses are never sent. If the app can't be reached, the plugin keeps data in a size-limited buffer on disk and sends it later. `/tickdoctor status` shows what it is doing and how much it costs.
-- **Incident detection.** An incident opens when the slowest ticks stay above 50 ms, or when TPS stays low, and TickDoctor saves a snapshot and a baseline.
+- **Plugin 0.1.** Measures ticks, memory, entities, chunks and (on Linux) host health, and sends them to MCHeartbeat. Player ids are hashed by default and IP addresses are never sent. If the app can't be reached, the plugin keeps data in a size-limited buffer on disk and sends it later. `/mcheartbeat status` shows what it is doing and how much it costs.
+- **Incident detection.** An incident opens when the slowest ticks stay above 50 ms, or when TPS stays low, and MCHeartbeat saves a snapshot and a baseline.
 - **Eleven findings.** Entity explosions, hopper hotspots, plugin changes before lag, player-count limits, memory pressure, overheating, swap, view distance, chunk generation, repeating plugin errors and Java flags. All eleven are tested against realistic data and stay quiet on a healthy server. Four of them (entity piles, hopper builds, chunk generation and Java flags) were also confirmed on a real Raspberry Pi server with deliberately caused lag.
 - **Landing page and waitlist.** The first version of the site.

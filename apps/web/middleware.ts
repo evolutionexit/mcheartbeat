@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE } from "@tickdoctor/shared";
+import { SESSION_COOKIE } from "@mcheartbeat/shared";
 
 // Cheap gate: no session cookie → /login. The API still checks the session on every call
 // (and the app shell handles a 401 from an expired cookie).

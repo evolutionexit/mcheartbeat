@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { deleteCookie } from "hono/cookie";
 import { and, eq, inArray, isNull } from "drizzle-orm";
-import { CSRF_COOKIE, changePasswordRequest, deleteAccountRequest, updateAccountRequest } from "@tickdoctor/shared";
+import { CSRF_COOKIE, changePasswordRequest, deleteAccountRequest, updateAccountRequest } from "@mcheartbeat/shared";
 import type { Db } from "../db/client.js";
 import { emailTokens, users } from "../db/schema.js";
 import type { LiveHub } from "../live/hub.js";
@@ -82,7 +82,7 @@ export function accountRoutes(deps: {
     const day = new Date(deps.now()).toISOString().slice(0, 10);
     const headers = {
       "content-type": "application/json; charset=utf-8",
-      "content-disposition": `attachment; filename="tickdoctor-export-${day}.json"`,
+      "content-disposition": `attachment; filename="mcheartbeat-export-${day}.json"`,
       "cache-control": "no-store",
       "x-content-type-options": "nosniff",
     };

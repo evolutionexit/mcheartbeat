@@ -1,6 +1,6 @@
 import type { Context, MiddlewareHandler } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
-import { CSRF_COOKIE, CSRF_HEADER, SESSION_COOKIE } from "@tickdoctor/shared";
+import { CSRF_COOKIE, CSRF_HEADER, SESSION_COOKIE } from "@mcheartbeat/shared";
 import type { Db } from "../db/client.js";
 import { HttpError } from "../errors.js";
 import { randomToken, safeEqual } from "../auth/crypto.js";

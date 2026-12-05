@@ -1,10 +1,10 @@
 // Single source of truth for product identity. Change the name here and everything follows.
-// "TickDoctor" is a working name ("LagDoctor" already exists).
+// Final name chosen 2026-12-05: "MCHeartbeat".
 export const brand = {
-  name: "TickDoctor",
+  name: "MCHeartbeat",
   tagline: "Find out why your Minecraft server lags — in plain English.",
-  domain: "tickdoctor.example", // TODO: real domain once chosen
-  supportEmail: "hello@tickdoctor.example",
+  domain: "mcheartbeat.com",
+  supportEmail: "hello@mcheartbeat.com",
   colors: {
     // Dark-first palette. Health colours are chosen to stay distinguishable for
     // deuteranopia/protanopia (blue / amber / magenta, plus an icon + label every time).

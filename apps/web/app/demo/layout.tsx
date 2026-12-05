@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 import { DemoShell } from "@/components/demo/demo-shell";
 import { pageSocial } from "@/lib/og";
 

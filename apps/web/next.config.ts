@@ -4,7 +4,7 @@ const apiUrl = (process.env.API_INTERNAL_URL ?? "http://localhost:4000").replace
 
 const config: NextConfig = {
   output: "standalone",
-  transpilePackages: ["@tickdoctor/shared"],
+  transpilePackages: ["@mcheartbeat/shared"],
   poweredByHeader: false,
   outputFileTracingIncludes: { "/s/[slug]/opengraph-image": ["./assets/fonts/**"], "/og/[...slug]": ["./assets/fonts/**", "./content/**"] },
   async rewrites() {

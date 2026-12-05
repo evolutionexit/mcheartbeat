@@ -1,6 +1,6 @@
 ---
 title: Swap in use
-description: What it means when the machine runs low on memory and moves some of it to swap, how TickDoctor tells real pressure from harmless swap, and how to fix it.
+description: What it means when the machine runs low on memory and moves some of it to swap, how MCHeartbeat tells real pressure from harmless swap, and how to fix it.
 ---
 
 # Swap in use

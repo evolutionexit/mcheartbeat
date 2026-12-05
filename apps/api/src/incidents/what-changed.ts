@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import { friendlyType, ownNum } from "../rules/util.js";
-import type { Baseline, MetricName, whatChanged as whatChangedSchema, whatChangedItem } from "@tickdoctor/shared";
+import type { Baseline, MetricName, whatChanged as whatChangedSchema, whatChangedItem } from "@mcheartbeat/shared";
 
 // "What changed?" (contract app-phase6.ts whatChanged). PURE: no DB, no clock. The loader (incidents/detail.ts)
 // collects the inputs; this file decides the items, the "notable" flag and the order.

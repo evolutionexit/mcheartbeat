@@ -1,6 +1,6 @@
 ---
 title: Terms of service
-description: Draft terms of service for TickDoctor. Not legally reviewed. Rules for using the service, accounts, plans, liability and changes.
+description: Draft terms of service for MCHeartbeat. Not legally reviewed. Rules for using the service, accounts, plans, liability and changes.
 ---
 
 > # DRAFT — not legally reviewed
@@ -14,13 +14,13 @@ Last updated: 13 November 2026 (draft).
 
 ## 1. Who provides the service
 
-TickDoctor (working name) is provided by **TODO (Michel): legal name, address, SIRET if any, contact email**. See the [legal notice](/legal/mentions-legales). In these terms, "we" and "us" mean that provider and "you" means the person or organisation using the service.
+MCHeartbeat (working name) is provided by **TODO (Michel): legal name, address, SIRET if any, contact email**. See the [legal notice](/legal/mentions-legales). In these terms, "we" and "us" mean that provider and "you" means the person or organisation using the service.
 
-TickDoctor is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.
+MCHeartbeat is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.
 
 ## 2. The service
 
-TickDoctor is a hosted service for Minecraft server owners. A plugin that you install on your Paper server sends performance data to us. We store it, detect lag incidents, and show you graphs, findings and suggested fixes. We can also send alerts to a Discord webhook you provide and publish a status page you choose to switch on.
+MCHeartbeat is a hosted service for Minecraft server owners. A plugin that you install on your Paper server sends performance data to us. We store it, detect lag incidents, and show you graphs, findings and suggested fixes. We can also send alerts to a Discord webhook you provide and publish a status page you choose to switch on.
 
 The service is in **early access** (beta). It may change, have bugs, or be unavailable for a while, and features and limits may change. We will tell you about important changes.
 
@@ -33,7 +33,7 @@ The service is in **early access** (beta). It may change, have bugs, or be unava
 
 ## 4. What you may and may not do
 
-You may use TickDoctor for your own Minecraft servers, or for servers you are authorised to manage.
+You may use MCHeartbeat for your own Minecraft servers, or for servers you are authorised to manage.
 
 You may not:
 
@@ -61,7 +61,7 @@ You keep all rights to your data. You give us the right to process it **only** t
 
 ## 7. Availability and support
 
-We try to keep the service running but **give no guarantee** of uptime, accuracy or fitness for a particular purpose during the beta. Support is by email at hello@tickdoctor.example (TODO: real address), on a best-effort basis.
+We try to keep the service running but **give no guarantee** of uptime, accuracy or fitness for a particular purpose during the beta. Support is by email at hello@mcheartbeat.com (TODO: real address), on a best-effort basis.
 
 ## 8. Accuracy of findings
 
@@ -95,4 +95,4 @@ French law applies, without removing the mandatory protections of the law of you
 
 ## 14. Contact
 
-hello@tickdoctor.example (TODO: real address).
+hello@mcheartbeat.com (TODO: real address).

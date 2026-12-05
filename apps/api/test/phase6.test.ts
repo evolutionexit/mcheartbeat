@@ -8,7 +8,7 @@ import {
   incidentListItemV6,
   serverListResponse,
   type Baseline,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 import { events, findingIncidents, findings, incidentSnapshots, incidents, serverInfoHistory } from "../src/db/schema.js";
 import { recheckFindings } from "../src/findings/lifecycle.js";
 import { Client, freshEmail, makeHarness, verifiedUser, type Harness } from "./app-helpers.js";

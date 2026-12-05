@@ -1,4 +1,4 @@
-import { brand } from "@tickdoctor/shared";
+import { brand } from "@mcheartbeat/shared";
 
 // Original mark: a heartbeat line built from square blocks, one teal "pixel" at the peak.
 const cells: [number, number][] = [

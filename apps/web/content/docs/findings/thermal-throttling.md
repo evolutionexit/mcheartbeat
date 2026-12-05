@@ -1,6 +1,6 @@
 ---
 title: Thermal throttling
-description: What it means when the CPU overheats or the power supply is too weak and the processor slows down, how TickDoctor detects it, and how to fix it on a Pi or PC.
+description: What it means when the CPU overheats or the power supply is too weak and the processor slows down, how MCHeartbeat detects it, and how to fix it on a Pi or PC.
 ---
 
 # Thermal throttling

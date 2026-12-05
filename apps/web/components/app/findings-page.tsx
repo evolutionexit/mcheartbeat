@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { RULE_IDS, type FindingView, type RuleId } from "@tickdoctor/shared";
+import { RULE_IDS, type FindingView, type RuleId } from "@mcheartbeat/shared";
 import { ApiError, friendlyError } from "@/lib/api";
 import { useServerEnv } from "@/lib/server-env";
 import { usePolled } from "@/lib/hooks";
@@ -60,7 +60,7 @@ export function FindingsPage({ id }: { id: string }) {
     <div>
       <h1 className="text-2xl font-bold tracking-tight">Findings</h1>
       <p className="mt-1 text-sm text-muted">
-        Things TickDoctor found that are slowing your server down, most serious first.{" "}
+        Things MCHeartbeat found that are slowing your server down, most serious first.{" "}
         {findings.some((f) => f.locked) ? "On the Free plan you see what was found and how serious it is. Pro adds why it happens, the evidence and the fix." : "Each one says what\u2019s wrong, the evidence, and what to do."}
       </p>
 
@@ -112,7 +112,7 @@ export function FindingsPage({ id }: { id: string }) {
                     ? "Every finding is either confirmed fixed or being watched. Change the status filter to see them."
                     : status === "confirmed_fixed"
                       ? "Findings you fix show up here once they've stayed away long enough."
-                      : "TickDoctor checks your server's setup every few minutes and looks into every incident. When it finds something, it appears here."}
+                      : "MCHeartbeat checks your server's setup every few minutes and looks into every incident. When it finds something, it appears here."}
               </p>
             </EmptyState>
           ) : (

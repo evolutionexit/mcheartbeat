@@ -1,10 +1,10 @@
-# TickDoctor agent configuration.
-# After editing, run /tickdoctor reload (no restart needed).
+# MCHeartbeat agent configuration.
+# After editing, run /mcheartbeat reload (no restart needed).
 
-# Your server's own API key (td_live_...) from the TickDoctor dashboard. Required: while empty the plugin stays idle.
+# Your server's own API key (td_live_...) from the MCHeartbeat dashboard. Required: while empty the plugin stays idle.
 api-key: ""
 
-# Where to send data. Use the address from the config snippet in the TickDoctor app.
+# Where to send data. Use the address from the config snippet in the MCHeartbeat app.
 api-url: "http://localhost:4000"
 
 # How often a metrics sample is sent (5-300). The API may adjust this remotely.

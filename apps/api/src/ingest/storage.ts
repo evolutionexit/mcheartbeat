@@ -8,8 +8,8 @@ import type {
   MetricSample,
   MetricsPayload,
   SnapshotPayload,
-} from "@tickdoctor/shared";
-import { INT4_MAX } from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
+import { INT4_MAX } from "@mcheartbeat/shared";
 import type { Db } from "../db/client.js";
 import {
   events,

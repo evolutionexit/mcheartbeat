@@ -2,7 +2,7 @@ import postgres from "postgres";
 import { runMigrations } from "../src/db/migrate.js";
 import { testDatabaseUrl } from "./db-url.js";
 
-/** Creates the tickdoctor_test database if needed and applies all migrations. */
+/** Creates the mcheartbeat_test database if needed and applies all migrations. */
 export default async function setup() {
   const url = new URL(testDatabaseUrl());
   const dbName = url.pathname.slice(1);

@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { cache } from "react";
-import { STATUS_SLUG_RE, publicStatus, type PublicStatus } from "@tickdoctor/shared";
+import { STATUS_SLUG_RE, publicStatus, type PublicStatus } from "@mcheartbeat/shared";
 
 /** Server-side base URL of the API (in docker the web container reaches it at http://api:4000; same env as the /api rewrite). */
 const apiBase = () => (process.env.API_INTERNAL_URL ?? "http://localhost:4000").replace(/\/$/, "");

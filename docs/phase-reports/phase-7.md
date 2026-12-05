@@ -1,14 +1,14 @@
 # Phase 7 report: status pages, docs, demo, legal (2026-11-13)
 
 ## What exists
-- **Status page settings** (new server tab "Status page"): on/off (off by default), address `/s/<slug>` (rules + reserved words incl. brand words like `tickdoctor-status`, checked while typing), title, what to show (players, uptime, recent incidents), theme, hide branding (paid plans only), badge preview + copyable Markdown/HTML embed.
-- **Public status page `/s/<slug>`:** state (icon + word + colour), last seen, players, uptime 24 h / 7 d / 30 d, recent incidents — each only when the owner switched it on. "Monitored with TickDoctor" line on Free. Discord preview image (1200×630, bundled font, no outside requests). `noindex` until go-public. Unknown and switched-off pages give the same real 404.
+- **Status page settings** (new server tab "Status page"): on/off (off by default), address `/s/<slug>` (rules + reserved words incl. brand words like `mcheartbeat-status`, checked while typing), title, what to show (players, uptime, recent incidents), theme, hide branding (paid plans only), badge preview + copyable Markdown/HTML embed.
+- **Public status page `/s/<slug>`:** state (icon + word + colour), last seen, players, uptime 24 h / 7 d / 30 d, recent incidents — each only when the owner switched it on. "Monitored with MCHeartbeat" line on Free. Discord preview image (1200×630, bundled font, no outside requests). `noindex` until go-public. Unknown and switched-off pages give the same real 404.
 - **Badge** `/badge/<slug>.svg`: "minecraft | online · 12 players", escaped, cached 60 s, grey "unknown" when off.
 - **Public data never includes:** player names/ids, IPs, plugins, findings, owner, server id, exact host metrics, cookies.
 - **`/demo`:** dashboard, incidents, incident page and findings for the made-up **"Creeper Hollow SMP"**, built only from a committed file (`apps/web/content/demo/dataset.json`, 329 KB) exported and cleaned from "Pi (test history)" (fake ids, relative times shifted to "now", unknown plugins renamed, generic host info, no player data). No network calls — works with your Mac and Pi offline and once deployed. A test checks the committed file stays clean. Regenerate with `cli demo:export <serverId> --name "<name>"`.
 - **Docs:** home, install, configuration, data and privacy, troubleshooting, FAQ; one page per finding (11); changelog. Header links Docs, Demo, Changelog, **Sign up**.
 - **Legal drafts:** privacy, terms, mentions légales (French) — each with a big "DRAFT — not legally reviewed" banner and TODOs; privacy matches what we actually store (checked against the schema, cookie lifetimes against the code).
-- **Plugin 0.1.4:** user-facing messages without developer jargon; config file created readable only by the server user (no confusing permissions warning on a new install); "last push" survives `/tickdoctor reload`. The app serves it. The Pi still runs 0.1.3 (fine; update any time).
+- **Plugin 0.1.4:** user-facing messages without developer jargon; config file created readable only by the server user (no confusing permissions warning on a new install); "last push" survives `/mcheartbeat reload`. The app serves it. The Pi still runs 0.1.3 (fine; update any time).
 - **Graphs:** multi-second freezes no longer flatten the MSPT graph — taller spikes are clipped with a marker and their real value.
 - **Infra (your Phase 6 points):** every compose service `restart: unless-stopped`; the Pi's data entrance is a separate ingest-only container (only `/v1`, `/health`, `/downloads`), so a late Tailscale at boot never takes down http://localhost:3000.
 
@@ -16,7 +16,7 @@
 Back on Tailscale, by name: plugin `api-url: http://<mac-magicdns-name>:3001`. MagicDNS stays off on the Pi; the name comes from **one line in the Pi's `/etc/hosts`** (`<mac-tailscale-ip> <mac-magicdns-name>`, backup `/etc/hosts.bak-20261113-171715`). Documented in `docs/pi-test-server.md`, the local project notes. Verified: 14 sends with 200 by name; Discord "back online" alert delivered.
 
 ## Install docs test (your request)
-qa followed `/docs/install` word for word as a new user on a **throwaway Paper server on the Pi** (fresh folder with only the Paper jar copied, Paper created `eula.txt`/`server.properties` itself, port 25599, 2 GB heap; real server stopped + disabled throughout, 48–49 °C). Result: works end to end — "connected", app shows the server HEALTHY. The wrong-key case and `/tickdoctor reload` behave exactly as the docs say. Fixed from its findings: no sign-up link (guide + header now link it), consent sentence now names the Terms, EULA note for brand-new servers, key order and `localhost:4000` default explained, the "Create server" button name, the first-start permissions warning (plugin 0.1.4), "Last push: never" after reload (0.1.4).
+qa followed `/docs/install` word for word as a new user on a **throwaway Paper server on the Pi** (fresh folder with only the Paper jar copied, Paper created `eula.txt`/`server.properties` itself, port 25599, 2 GB heap; real server stopped + disabled throughout, 48–49 °C). Result: works end to end — "connected", app shows the server HEALTHY. The wrong-key case and `/mcheartbeat reload` behave exactly as the docs say. Fixed from its findings: no sign-up link (guide + header now link it), consent sentence now names the Terms, EULA note for brand-new servers, key order and `localhost:4000` default explained, the "Create server" button name, the first-start permissions warning (plugin 0.1.4), "Last push: never" after reload (0.1.4).
 **Cleanup confirmed:** `$PI_HOME/td-docs-test` is gone, no test process left, real server inactive + disabled; the test account and server are deleted from the database (0 rows anywhere). Your account owns only "Overleven" and "Pi (test history)". (The tester printed the throwaway account's key once in its own log; that account is deleted.)
 
 ## Review and QA
@@ -28,13 +28,13 @@ qa followed `/docs/install` word for word as a new user on a **throwaway Paper s
 
 ## For you
 1. **Beta plan wording:** the landing and pricing pages say "Pro is free for everyone during the beta", but new accounts start on Free. Either new accounts get Pro during the beta, or the pages drop that line. Your call; nothing changed yet.
-2. **Go-public TODOs** (in the legal drafts and docs, all marked TODO): your legal name, address, SIRET or "sans objet", VAT, publication director, DPO decision; a real contact email (`hello@tickdoctor.example` is shown on troubleshooting/privacy); hosting provider and country; email provider; access-log and backup policy; legal checks (legal bases, cookie exemption, age, liability, governing law/mediator, withdrawal); plugin licence; trademark check of the name (a "LagDoctor" exists); which findings are "basic" on Free.
+2. **Go-public TODOs** (in the legal drafts and docs, all marked TODO): your legal name, address, SIRET or "sans objet", VAT, publication director, DPO decision; a real contact email (`hello@mcheartbeat.com` is shown on troubleshooting/privacy); hosting provider and country; email provider; access-log and backup policy; legal checks (legal bases, cookie exemption, age, liability, governing law/mediator, withdrawal); plugin licence; trademark check of the name (a "LagDoctor" exists); which findings are "basic" on Free.
 3. **Plugin on the Pi:** 0.1.3 runs fine; say if pi-ops should install 0.1.4.
 4. Your Chrome auto-translates the app to Dutch; the app itself is English (cosmetic, your browser setting).
 
 ## How to look at it
 ```sh
-cd ~/src/tickdoctor && docker compose up -d
+cd ~/src/mcheartbeat && docker compose up -d
 open http://localhost:3000/demo            # demo, no Mac/Pi data needed
 open http://localhost:3000/docs/install
 open http://localhost:3000/app             # Overleven → Status page tab

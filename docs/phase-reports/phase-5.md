@@ -16,7 +16,7 @@ After the first review I proposed accepting a small takeover gap; you rejected i
 - Every "send me a link" request for an unconfirmed account sends a confirmation link; login and reset links only go to confirmed accounts.
 - Discord can only *create* an account after the consent box was ticked on `/signup`.
 - Unconfirmed accounts without servers are deleted 7 days after the last sign-up attempt.
-- Existing data: migrations 0006/0007 removed passwords, sessions, links and Discord links from unconfirmed accounts. The two CLI-created accounts (`demo@`, `michel@tickdoctor.local`) stay unconfirmed and own their servers.
+- Existing data: migrations 0006/0007 removed passwords, sessions, links and Discord links from unconfirmed accounts. The two CLI-created accounts (`demo@`, `michel@mcheartbeat.local`) stay unconfirmed and own their servers.
 - The focused re-review confirmed all three requirements hold.
 
 ## Review and QA
@@ -38,7 +38,7 @@ After the first review I proposed accepting a small takeover gap; you rejected i
 
 ## How to look at it
 ```sh
-cd ~/src/tickdoctor && docker compose up -d
+cd ~/src/mcheartbeat && docker compose up -d
 open http://localhost:3000/signup      # mail arrives in Mailpit: http://localhost:8025
 ```
 

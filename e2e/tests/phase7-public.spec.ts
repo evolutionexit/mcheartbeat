@@ -82,7 +82,7 @@ test("public page /s/<slug>: state icon+word, toggled sections, branding, theme,
   await expect(page.getByText("No incidents in the last 30 days.")).toBeVisible();
   await expect(page.getByText("Monitored with")).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", `${HOSTILE} status | TickDoctor`);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", `${HOSTILE} status | MCHeartbeat`);
   await expect(page.locator("div.status-theme-dark").first()).toBeVisible();
   // hostile title is text, not markup
   expect(await page.locator("main script, h1 script, h1 i").count()).toBe(0);

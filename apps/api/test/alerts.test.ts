@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { sql } from "drizzle-orm";
-import { alertConfig, alertDeliveriesResponse, alertTestResponse, createdServerResponse, type AlertConfig } from "@tickdoctor/shared";
+import { alertConfig, alertDeliveriesResponse, alertTestResponse, createdServerResponse, type AlertConfig } from "@mcheartbeat/shared";
 import { decryptSecret, encryptSecret, parseSecretsKey } from "../src/alerts/crypto.js";
 import { inQuietHours, localMinute } from "../src/alerts/config.js";
 import { AlertDispatcher, attemptState } from "../src/alerts/dispatcher.js";
@@ -301,7 +301,7 @@ describe("alerts API: GET / PUT / test / deliveries", () => {
     expect(alertTestResponse.parse(await ok.json())).toEqual({ ok: true, httpStatus: 204 });
     const msg = h.discord.last();
     expect(msg.allowed_mentions).toEqual({ parse: [] });
-    expect(msg.embeds[0]!.title).toBe("TickDoctor test message");
+    expect(msg.embeds[0]!.title).toBe("MCHeartbeat test message");
     expect(msg.embeds[0]!.description).toContain("This channel is connected to Tester.");
     expect(alertConfig.parse(await (await user.client.get(base)).json()).webhookStatus).toBe("ok");
 
@@ -399,7 +399,7 @@ describe("alert dispatcher", () => {
     expect(e.description).toContain("Slowest ticks reached 180 ms and TPS dropped to 12.4.");
     expect(e.description).toContain("Likely cause: Critical cause; High cause");
     expect(e.description).not.toContain("Tip");
-    expect(e.description).toContain(`[Open in TickDoctor](${WEB_ORIGIN}/app/servers/${serverId}/incidents/${id})`);
+    expect(e.description).toContain(`[Open in MCHeartbeat](${WEB_ORIGIN}/app/servers/${serverId}/incidents/${id})`);
     expect(h.discord.last().allowed_mentions).toEqual({ parse: [] });
     expect(await deliveries(serverId)).toEqual([{ event: "incident_opened", status: "sent", http_status: 204, error: null, incident_id: id }]);
   });

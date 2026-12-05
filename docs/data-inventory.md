@@ -52,7 +52,7 @@ Every piece of data the plugin sends, the API stores, public pages show, and log
 | Caddy logs | ERROR level only; IP, port, headers and query string stripped from entries, and IPv4/IPv6 addresses inside `error`/`msg` text replaced by `[redacted]` (all three Caddyfiles; `scripts/test-caddy-log-redaction.sh`) | container log, rotated |
 | API logs | ingest summaries (counts, p95, 8-char server/boot prefixes), mail recipient domain only, alert status, unhandled errors as `METHOD path name code` only | container log, rotated |
 | Plugin console | status lines; with `debug-log-payloads` only sizes and kinds; no key ever logged | the owner's server |
-| Plugin disk buffer | `plugins/TickDoctor/` (mode 600, at most 50 MB) | until delivered |
+| Plugin disk buffer | `plugins/MCHeartbeat/` (mode 600, at most 50 MB) | until delivered |
 | Backups | nightly `pg_dump` | **encrypted with `age` (authenticated, public key only on the server; private identity offline), mode 600, about 14 days.** Deleted accounts remain in backups until they age out (privacy policy TODO) |
 
 ## Account export and deletion

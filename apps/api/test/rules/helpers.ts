@@ -24,7 +24,7 @@ import {
   type MetricName,
   type MetricSample,
   type SnapshotPayload,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 import { RULES } from "../../src/rules/index.js";
 
 export const H = 3_600_000;
@@ -175,13 +175,13 @@ function pluginInventory(server: ServerKey, anchor: number, to: number) {
     server === "pi"
       ? [
           { name: "LuckPerms", version: "5.5.17" },
-          { name: "TickDoctorAgent", version: "0.1.1" },
+          { name: "MCHeartbeatAgent", version: "0.1.1" },
         ]
       : [
           { name: "CoreProtect", version: "23.1" },
           { name: "EssentialsX", version: "2.21.2" },
           { name: "LuckPerms", version: "5.5.17" },
-          { name: "TickDoctorAgent", version: "0.1.1" },
+          { name: "MCHeartbeatAgent", version: "0.1.1" },
         ];
   const out = common.map((p) => ({ ...p, firstSeen: iso(start), lastSeen: iso(to) }));
   if (server === "pi") {

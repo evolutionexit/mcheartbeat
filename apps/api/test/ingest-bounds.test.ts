@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { sql } from "drizzle-orm";
-import { INT4_MAX, metricsRequest, stripControl } from "@tickdoctor/shared";
+import { INT4_MAX, metricsRequest, stripControl } from "@mcheartbeat/shared";
 import { isDataException } from "../src/ingest/errors.js";
 import { hotValues, scrubText, storeMetrics } from "../src/ingest/storage.js";
 import { freshFixture, handle, makeApp, makeServer, resetStorage } from "./helpers.js";

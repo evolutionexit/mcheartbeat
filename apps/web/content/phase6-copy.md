@@ -27,7 +27,7 @@ Glossary (use these exact explanations in tooltips, `?` popovers and the docs):
 ## Incidents list (/app/servers/[id]/incidents)
 
 - page.title: Incidents
-- page.intro: An incident is a stretch of time when your server lagged. TickDoctor opens one when the server falls behind, saves a snapshot of that moment, and closes it when things are back to normal.
+- page.intro: An incident is a stretch of time when your server lagged. MCHeartbeat opens one when the server falls behind, saves a snapshot of that moment, and closes it when things are back to normal.
 - filter.label: Show
 - filter.all: All
 - filter.open: Still happening
@@ -55,7 +55,7 @@ Glossary (use these exact explanations in tooltips, `?` popovers and the docs):
 - banner.open.body: Started {ago}. Slowest ticks so far: {peakMspt} ms. We'll update this page as it goes.
 - banner.open.link: Open the incident
 - empty.title: No incidents yet. That's good news.
-- empty.body: Your server hasn't lagged since TickDoctor started watching. If it does, you'll find it here, with what changed and what to try.
+- empty.body: Your server hasn't lagged since MCHeartbeat started watching. If it does, you'll find it here, with what changed and what to try.
 - empty.filtered.title: No incidents match this filter
 - empty.filtered.body: Try "All" to see everything.
 - empty.filtered.action: Show all incidents
@@ -97,7 +97,7 @@ Glossary (use these exact explanations in tooltips, `?` popovers and the docs):
 - findings.empty.next.1: Look at "What changed?" below. A plugin that was updated or a number that jumped is often the lead.
 - findings.empty.next.2: Check the timeline for a restart or a config change just before the lag.
 - findings.empty.next.3: If it keeps coming back, run a spark profile during the next lag. spark shows exactly which code is slow.
-- findings.empty.next.4: Come back after the next incident. With more history, TickDoctor's comparison gets better.
+- findings.empty.next.4: Come back after the next incident. With more history, MCHeartbeat's comparison gets better.
 - findings.empty.nosnapshot: We didn't get a snapshot of this moment (the plugin may have been busy or offline), so there was less to go on.
 
 ### What changed?
@@ -106,7 +106,7 @@ Glossary (use these exact explanations in tooltips, `?` popovers and the docs):
 - changed.baseline: Compared with {healthyMinutes} minutes of healthy time, {from} to {to}.
 - changed.baseline.long: Compared with {healthyHours} hours of healthy time, {from} to {to}.
 - changed.none.title: No healthy baseline yet
-- changed.none.body: TickDoctor needs some time with your server running well before it can say what's different. Until then we can only show the numbers during the lag, without a "usual" to compare to. The more normal hours it sees, the more useful this gets.
+- changed.none.body: MCHeartbeat needs some time with your server running well before it can say what's different. Until then we can only show the numbers during the lag, without a "usual" to compare to. The more normal hours it sees, the more useful this gets.
 - changed.col.what: What
 - changed.col.during: During the lag
 - changed.col.usual: Usually
@@ -209,7 +209,7 @@ How ratios read (`ratio` = during ÷ usual). Rules for the web dev, first match 
 ## Findings page (/app/servers/[id]/findings)
 
 - page.title: Findings
-- page.intro: Things TickDoctor found that are slowing your server down, most serious first. Each one says what's wrong, the evidence, and what to do.
+- page.intro: Things MCHeartbeat found that are slowing your server down, most serious first. Each one says what's wrong, the evidence, and what to do.
 - filter.status.label: Status
 - filter.status.active: Needs attention
 - filter.status.open: Open
@@ -261,7 +261,7 @@ How ratios read (`ratio` = during ÷ usual). Rules for the web dev, first match 
 
 ### Empty states
 - empty.none.title: No findings. Nothing slowing your server down.
-- empty.none.body: TickDoctor checks your server's setup every few minutes and looks into every incident. When it finds something, it appears here.
+- empty.none.body: MCHeartbeat checks your server's setup every few minutes and looks into every incident. When it finds something, it appears here.
 - empty.active.title: Nothing needs attention
 - empty.active.body: Every finding is either confirmed fixed or being watched. Change the status filter to see them.
 - empty.filtered.title: No findings match these filters
@@ -409,12 +409,12 @@ How ratios read (`ratio` = during ÷ usual). Rules for the web dev, first match 
 
 ## Discord alert messages
 
-Rules: plain embed, no @mentions, no emoji spam, no hype. Title is the embed title, then 1–2 lines. Every message ends with the link (embed URL = {link}, also written as "Open in TickDoctor"). Placeholders: {server}, {severity}, {peakMspt} (ms), {minTps}, {duration}, {findings} (up to two finding titles, joined by "; "), {time}, {minutes}, {link}. Lines with a missing value are left out, never shown as "null".
+Rules: plain embed, no @mentions, no emoji spam, no hype. Title is the embed title, then 1–2 lines. Every message ends with the link (embed URL = {link}, also written as "Open in MCHeartbeat"). Placeholders: {server}, {severity}, {peakMspt} (ms), {minTps}, {duration}, {findings} (up to two finding titles, joined by "; "), {time}, {minutes}, {link}. Lines with a missing value are left out, never shown as "null".
 
 - alert.incident_opened.title: {server} is lagging ({severity})
 - alert.incident_opened.body: Slowest ticks reached {peakMspt} ms and TPS dropped to {minTps}.
   Likely cause: {findings}
-- alert.incident_opened.body.noFinding: Slowest ticks reached {peakMspt} ms and TPS dropped to {minTps}. We're still looking for the cause; details are in TickDoctor.
+- alert.incident_opened.body.noFinding: Slowest ticks reached {peakMspt} ms and TPS dropped to {minTps}. We're still looking for the cause; details are in MCHeartbeat.
 - alert.incident_opened.raised.title: {server} got worse ({severity})
 - alert.incident_opened.raised.body: The lag that started earlier is now {severity}. Slowest ticks: {peakMspt} ms, lowest TPS {minTps}.
 - alert.incident_resolved.title: {server} is back to normal
@@ -427,8 +427,8 @@ Rules: plain embed, no @mentions, no emoji spam, no hype. Title is the embed tit
 - alert.server_back.body: The server is sending data again. It was offline for {duration}.
 - alert.crash.title: {server} crashed
 - alert.crash.body: The server reported a crash, or started after it wasn't shut down cleanly (at {time}). Check the server log for the reason.
-- alert.test.title: TickDoctor test message
+- alert.test.title: MCHeartbeat test message
 - alert.test.body: This channel is connected to {server}. You'll get a message here when the server lags, goes offline or crashes.
-- alert.footer: TickDoctor · alerts can be changed in the Alerts tab
-- alert.link.label: Open in TickDoctor
+- alert.footer: MCHeartbeat · alerts can be changed in the Alerts tab
+- alert.link.label: Open in MCHeartbeat
 - severity words in Discord: medium, high, critical (lowercase, in brackets in the title)

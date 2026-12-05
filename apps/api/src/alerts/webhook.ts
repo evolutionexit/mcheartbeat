@@ -1,4 +1,4 @@
-import { DISCORD_WEBHOOK_RE } from "@tickdoctor/shared";
+import { DISCORD_WEBHOOK_RE } from "@mcheartbeat/shared";
 
 // Discord webhook delivery (contract app-phase6.ts "Delivery"): 5 s timeout, at most 2 retries on 5xx / 429
 // (honours retry_after, capped at 30 s), 401/404 → the webhook is gone. The URL never appears in a result, an error

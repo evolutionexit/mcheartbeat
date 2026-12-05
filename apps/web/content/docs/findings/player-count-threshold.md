@@ -1,6 +1,6 @@
 ---
 title: Player-count threshold
-description: What it means when your server starts lagging above a certain number of players, how TickDoctor works out that number, and what to do about it.
+description: What it means when your server starts lagging above a certain number of players, how MCHeartbeat works out that number, and what to do about it.
 ---
 
 # Player-count threshold
@@ -9,7 +9,7 @@ description: What it means when your server starts lagging above a certain numbe
 
 ## What it means
 
-Your server has a capacity. Every extra player means more chunks, mobs and redstone to update, and at some number your machine can't finish all of it in time. TickDoctor found that number from the last week of data.
+Your server has a capacity. Every extra player means more chunks, mobs and redstone to update, and at some number your machine can't finish all of it in time. MCHeartbeat found that number from the last week of data.
 
 ## What we look at
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whatChanged, type Baseline } from "@tickdoctor/shared";
+import { whatChanged, type Baseline } from "@mcheartbeat/shared";
 import { MAX_ITEMS, computeWhatChanged, median, numericItem, sortItems, typeLabel } from "../src/incidents/what-changed.js";
 
 // Pure unit tests for "What changed?" (contract app-phase6.ts whatChanged).

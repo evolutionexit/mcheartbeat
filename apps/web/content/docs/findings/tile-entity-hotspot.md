@@ -1,6 +1,6 @@
 ---
 title: Tile-entity hotspot
-description: What it means when TickDoctor finds hundreds of hoppers, furnaces or similar blocks packed into one chunk, when it fires, and how to ease the load.
+description: What it means when MCHeartbeat finds hundreds of hoppers, furnaces or similar blocks packed into one chunk, when it fires, and how to ease the load.
 ---
 
 # Tile-entity hotspot

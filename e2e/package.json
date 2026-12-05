@@ -1,5 +1,5 @@
 {
-  "name": "@tickdoctor/e2e",
+  "name": "@mcheartbeat/e2e",
   "private": true,
   "type": "module",
   "scripts": {

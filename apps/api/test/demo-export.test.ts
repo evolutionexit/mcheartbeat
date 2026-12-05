@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
-import { DEMO_DATASET_PATH } from "@tickdoctor/shared";
+import { DEMO_DATASET_PATH } from "@mcheartbeat/shared";
 import { main } from "../src/cli.js";
 import { Cleaner, cleanExport, exportDemo, pluginAlias, repoRoot, serializeDataset } from "../src/demo/export.js";
 import { findingIncidents, findings, incidents, metricRollups1m, pluginInventoryHistory, serverInfoHistory, servers } from "../src/db/schema.js";
@@ -22,7 +22,7 @@ describe("Cleaner (pure)", () => {
       anchorMs,
       realNames: ["Pi (test history)"],
       madeUpName: "Creeper Hollow SMP",
-      pluginNames: ["ViaVersion", "ViaBackwards", "spark", "TickDoctor", "Essentials", "Via"],
+      pluginNames: ["ViaVersion", "ViaBackwards", "spark", "MCHeartbeat", "Essentials", "Via"],
       worldNames: ["world", "world_nether", "creative", "skyblock_v2"],
     });
 
@@ -30,13 +30,13 @@ describe("Cleaner (pure)", () => {
     expect([0, 1, 25, 26, 27].map(pluginAlias)).toEqual(["Plugin A", "Plugin B", "Plugin Z", "Plugin AA", "Plugin AB"]);
   });
 
-  it("renames plugins consistently everywhere (longest first, case-insensitive, package names), keeps spark/TickDoctor", () => {
+  it("renames plugins consistently everywhere (longest first, case-insensitive, package names), keeps spark/MCHeartbeat", () => {
     const c = make();
     // Sorted: Essentials → A, Via → B, ViaBackwards → C, ViaVersion → D.
     expect(c.text("Plugin ViaVersion 5.12 installed.")).toBe("Plugin D 5.12 installed.");
     expect(c.text("ViaBackwards and Via and viaversion")).toBe("Plugin C and Plugin B and Plugin D");
     expect(c.text("at com.viaversion.Foo.bar(Foo.java:3) and net.essentials.X")).toBe("at com.Plugin D.Foo.bar(Foo.java:3) and net.Plugin A.X");
-    expect(c.text("spark and TickDoctor stay")).toBe("spark and TickDoctor stay");
+    expect(c.text("spark and MCHeartbeat stay")).toBe("spark and MCHeartbeat stay");
     expect(c.text("Plugin Essentials threw 40 errors")).toBe("Plugin A threw 40 errors");
     expect(c.text("Plugin Essentials threw 40 errors")).toBe(make().text("Plugin Essentials threw 40 errors"));
   });
@@ -96,7 +96,7 @@ describe("demo:export against the database", () => {
       agentVersion: "0.1.2",
       plugins: [
         { name: "spark", version: "1.10", enabled: true },
-        { name: "TickDoctor", version: "0.1.2", enabled: true },
+        { name: "MCHeartbeat", version: "0.1.2", enabled: true },
         { name: "EssentialsX", version: "2.21", enabled: true },
         { name: "ViaVersion", version: "5.12.2", enabled: true },
       ],
@@ -146,7 +146,7 @@ describe("demo:export against the database", () => {
     // Incidents and findings, cleaned consistently.
     expect(data.incidents).toHaveLength(1);
     const f = (data.findings as { ruleId: string; title: string; explanation: string; dedupKey: string; incidentIds: string[]; evidence: { numbers: { label: string; value: unknown }[]; chunks?: { world: string }[] } }[]).find((x) => x.ruleId === "plugin-exceptions")!;
-    // spark, TickDoctor kept; EssentialsX → Plugin A, ViaVersion → Plugin B.
+    // spark, MCHeartbeat kept; EssentialsX → Plugin A, ViaVersion → Plugin B.
     expect(f.title).toBe("Plugin A keeps throwing errors");
     expect(f.dedupKey).toBe("plugin:Plugin A");
     expect(f.explanation).toBe("Plugin A threw 120 errors in world_2 (from <ip>, player <hex>).");

@@ -14,7 +14,7 @@ import {
   verifyRequest,
   type SessionResponse,
   type verifyTokenInfo,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 import { z } from "zod";
 import type { Db } from "../db/client.js";
 import { oauthAccounts, users } from "../db/schema.js";

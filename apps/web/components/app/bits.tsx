@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Finding, Severity } from "@tickdoctor/shared";
+import type { Finding, Severity } from "@mcheartbeat/shared";
 import { ApiError } from "@/lib/api";
 import { HealthBadge } from "../health-badge";
 import { EmptyState } from "../ui";

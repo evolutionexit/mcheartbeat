@@ -1,4 +1,4 @@
-import type { Finding, Incident } from "@tickdoctor/shared";
+import type { Finding, Incident } from "@mcheartbeat/shared";
 
 // Plain-text rendering for the CLI (finding:show reads like the owner will see it in the app).
 

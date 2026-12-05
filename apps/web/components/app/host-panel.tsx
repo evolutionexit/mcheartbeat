@@ -1,6 +1,6 @@
 "use client";
 
-import type { MetricName } from "@tickdoctor/shared";
+import type { MetricName } from "@mcheartbeat/shared";
 import type { Aligned } from "@/lib/chart-data";
 import { lastValue } from "@/lib/chart-data";
 import { bytes, num } from "@/lib/format";

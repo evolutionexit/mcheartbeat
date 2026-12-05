@@ -1,7 +1,7 @@
 import { Hono, type Context } from "hono";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
-import { putStatusPageRequest } from "@tickdoctor/shared";
+import { putStatusPageRequest } from "@mcheartbeat/shared";
 import type { Db } from "../db/client.js";
 import { rows } from "../db/query.js";
 import { HttpError, errorBody } from "../errors.js";

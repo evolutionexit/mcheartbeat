@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Fix a TickDoctor plugin that won't connect, an invalid API key, missing data, wrong clocks and Discord alerts that don't arrive.
+description: Fix a MCHeartbeat plugin that won't connect, an invalid API key, missing data, wrong clocks and Discord alerts that don't arrive.
 ---
 
 # Troubleshooting
@@ -8,7 +8,7 @@ description: Fix a TickDoctor plugin that won't connect, an invalid API key, mis
 Start with this command, in the console or in-game as an operator:
 
 ```
-/tickdoctor status
+/mcheartbeat status
 ```
 
 Its first line tells you what is going on. The rest of this page is organised by what that line (or the app) says.
@@ -17,11 +17,11 @@ Its first line tells you what is going on. The rest of this page is organised by
 
 Work down this list.
 
-1. **Did you restart the server?** The plugin only starts reading `config.yml` on startup (or after `/tickdoctor reload`). `/reload` doesn't count and isn't supported.
-2. **Is the jar in the right place?** It must be in `plugins/` and the console must show `[TickDoctor]` lines at startup. If you see none, see "The plugin doesn't load" below.
-3. **Is the key set?** Look at `plugins/TickDoctor/config.yml`. If `/tickdoctor status` says `idle`, the key is empty or still an example value.
-4. **Is the console line there?** After a correct setup you see `[TickDoctor] collecting every 10 s, sending to <your api-url> (privacy: hashed).` If the line is missing, read the warning above it.
-5. **Is `/tickdoctor status` saying `connected`?** If it says `API unreachable, retrying`, the server can't reach the app. See "The API address can't be reached".
+1. **Did you restart the server?** The plugin only starts reading `config.yml` on startup (or after `/mcheartbeat reload`). `/reload` doesn't count and isn't supported.
+2. **Is the jar in the right place?** It must be in `plugins/` and the console must show `[MCHeartbeat]` lines at startup. If you see none, see "The plugin doesn't load" below.
+3. **Is the key set?** Look at `plugins/MCHeartbeat/config.yml`. If `/mcheartbeat status` says `idle`, the key is empty or still an example value.
+4. **Is the console line there?** After a correct setup you see `[MCHeartbeat] collecting every 10 s, sending to <your api-url> (privacy: hashed).` If the line is missing, read the warning above it.
+5. **Is `/mcheartbeat status` saying `connected`?** If it says `API unreachable, retrying`, the server can't reach the app. See "The API address can't be reached".
 6. **Is the key for this server?** Each server has its own key. A key from another server in your account works, but its data shows up on that other server.
 
 ## `stopped: invalid/revoked key`
@@ -29,62 +29,62 @@ Work down this list.
 The console prints a block like this and sending stops:
 
 ```
-[TickDoctor] the API rejected the api-key (invalid_key: Missing or invalid API key).
-[TickDoctor] sending is STOPPED. Data keeps buffering on disk (bounded).
-[TickDoctor] fix api-key in plugins/TickDoctor/config.yml, then run /tickdoctor reload.
+[MCHeartbeat] the API rejected the api-key (invalid_key: Missing or invalid API key).
+[MCHeartbeat] sending is STOPPED. Data keeps buffering on disk (bounded).
+[MCHeartbeat] fix api-key in plugins/MCHeartbeat/config.yml, then run /mcheartbeat reload.
 ```
 
 - **`invalid_key`** ("Missing or invalid API key"): the key is mistyped, cut off, or from somewhere else. Copy it again from the app. Make sure there are no spaces, the quotation marks are straight, and the key starts with `td_live_`.
 - **`revoked_key`** ("API key has been revoked"): someone rotated the key in the server's settings. Rotating shows a new key once. Paste the new one.
 
-After fixing the file, run `/tickdoctor reload`. Nothing is lost while sending is stopped: data is held in the on-disk buffer (up to `buffer-max-mb`) and delivered afterwards.
+After fixing the file, run `/mcheartbeat reload`. Nothing is lost while sending is stopped: data is held in the on-disk buffer (up to `buffer-max-mb`) and delivered afterwards.
 
 If you've lost the key, open the server's **Settings** in the app and rotate it. The old key stops working immediately.
 
 ## The key looks wrong
 
-- **`no api-key` or `api-key is still the placeholder`:** the plugin is idle on purpose. Set a real key and run `/tickdoctor reload`.
+- **`no api-key` or `api-key is still the placeholder`:** the plugin is idle on purpose. Set a real key and run `/mcheartbeat reload`.
 - **`api-key … doesn't start with td_live_`:** a warning only. The plugin still tries it. Keys look like `td_live_` followed by letters and digits.
 
 ## The API address can't be reached
 
-`/tickdoctor status` shows `API unreachable, retrying in … s`, and the console says `API unreachable (…); buffering and retrying with backoff.`
+`/mcheartbeat status` shows `API unreachable, retrying in … s`, and the console says `API unreachable (…); buffering and retrying with backoff.`
 
 - **Check `api-url`.** Use exactly the address from the app's snippet. A typo, a trailing space or a missing `https://` all look like "unreachable".
-- **`localhost` means the server itself.** If you run the server in a container or on a host, `http://localhost:4000` points at the server, not at TickDoctor. Use the real address.
+- **`localhost` means the server itself.** If you run the server in a container or on a host, `http://localhost:4000` points at the server, not at MCHeartbeat. Use the real address.
 - **Firewall or hosting restrictions.** The server only needs *outgoing* HTTPS (port 443). Some hosts and panels block outgoing connections. Ask your host or try from the machine: `curl -I https://<your api-url>`.
 - **DNS.** The server must be able to look up the name. A server with a broken DNS setup can't reach anything by name. If the name of an `http://` address can't be looked up right now, the plugin shows `API unreachable, retrying` and keeps trying, so it recovers by itself once DNS works.
-- **`http://` refused.** If an `http://` address resolves to a public address, the console says `api-url '…' uses plain http:// to a public host; refusing to send the API key unencrypted`, and `/tickdoctor status` says `STOPPED: http:// api-url resolves to a public address`. Use `https://`, then `/tickdoctor reload`. Plain `http://` is only accepted for localhost, your home network and Tailscale.
+- **`http://` refused.** If an `http://` address resolves to a public address, the console says `api-url '…' uses plain http:// to a public host; refusing to send the API key unencrypted`, and `/mcheartbeat status` says `STOPPED: http:// api-url resolves to a public address`. Use `https://`, then `/mcheartbeat reload`. Plain `http://` is only accepted for localhost, your home network and Tailscale.
 - **`api-url must start with http:// or https://`.** The scheme is missing or mistyped.
 
-While the app is unreachable, nothing is lost. The plugin keeps what it collects, first in memory and then in `plugins/TickDoctor/buffer/` (up to `buffer-max-mb`, oldest dropped first), and retries with a growing delay from 5 seconds up to 5 minutes. When the connection is back, it sends the backlog oldest first. Your graphs fill the gap. The `Buffer:` line of `/tickdoctor status` shows how much is waiting. If the outage is longer than the buffer holds, the oldest part is lost and the graphs keep a gap.
+While the app is unreachable, nothing is lost. The plugin keeps what it collects, first in memory and then in `plugins/MCHeartbeat/buffer/` (up to `buffer-max-mb`, oldest dropped first), and retries with a growing delay from 5 seconds up to 5 minutes. When the connection is back, it sends the backlog oldest first. Your graphs fill the gap. The `Buffer:` line of `/mcheartbeat status` shows how much is waiting. If the outage is longer than the buffer holds, the oldest part is lost and the graphs keep a gap.
 
-## Other messages in `/tickdoctor status`
+## Other messages in `/mcheartbeat status`
 
 | Message | Meaning |
 |---|---|
 | `connecting` | Just started, nothing delivered yet. |
 | `rate limited, retrying in … s` | You sent too much in a short time, for example after a long outage. It waits as asked and continues. Nothing to do. |
 | `plan limit reached, retrying in … s` | The app refused the data because of your plan. The plugin keeps buffering and retries. Check your plan in the app. |
-| `reloading…` | A `/tickdoctor reload` is in progress. |
+| `reloading…` | A `/mcheartbeat reload` is in progress. |
 | `NOT RUNNING — see the server log` | The plugin couldn't start. Look at the lines just above in the console. |
 
 ## The plugin doesn't load
 
 - **Wrong Paper version.** The plugin needs **Paper 26.2 or newer**. On older servers the console says the plugin was built for a newer API version, and it isn't loaded.
-- **Wrong Java.** Paper 26.2 needs **Java 25**. If you're on an older Java, the server itself won't start, so this shows up before TickDoctor does. Check with `java -version`, and fix the Java used by your start script or panel.
+- **Wrong Java.** Paper 26.2 needs **Java 25**. If you're on an older Java, the server itself won't start, so this shows up before MCHeartbeat does. Check with `java -version`, and fix the Java used by your start script or panel.
 - **Not Paper.** Spigot, CraftBukkit, Folia and proxies are not supported. See [Install](/docs/install).
-- **A broken download.** If the jar is incomplete, the server prints an error naming `TickDoctor`. Download it again.
-- **Two copies.** Remove older `tickdoctor-agent-*.jar` files from `plugins/` so only one remains.
+- **A broken download.** If the jar is incomplete, the server prints an error naming `MCHeartbeat`. Download it again.
+- **Two copies.** Remove older `mcheartbeat-agent-*.jar` files from `plugins/` so only one remains.
 
 ## The server is connected but nothing shows up
 
 - **No samples yet.** A new server turns green with its first push, but graphs need a few minutes. The dashboard says they are filling in. Use the **last hour** range at first.
 - **Wrong server selected.** If you have more than one server, check the switcher at the top.
-- **The health shows "offline".** The app calls a server offline when it hasn't sent anything for 90 seconds. Check that the server is running and `/tickdoctor status` says `connected`.
+- **The health shows "offline".** The app calls a server offline when it hasn't sent anything for 90 seconds. Check that the server is running and `/mcheartbeat status` says `connected`.
 - **Some host graphs are missing.** CPU temperature, throttling, swap and disk throughput come from Linux. On Windows and macOS they are left out. On a Raspberry Pi, throttling also needs the `video` group (see [Configuration](/docs/configuration#extra-for-raspberry-pi)).
 - **No findings.** That is a good sign. Findings only appear when something is actually wrong. Incidents need the server to lag first: the slowest 5 % of ticks above 50 ms for 30 seconds.
-- **"Not enough healthy time yet" in "What changed?".** TickDoctor needs about 30 minutes of normal running before it can compare. It improves with time.
+- **"Not enough healthy time yet" in "What changed?".** MCHeartbeat needs about 30 minutes of normal running before it can compare. It improves with time.
 - **Old data is gone.** Each plan keeps history for a limited time. See [data and privacy](/docs/data-and-privacy#how-long-we-keep-it).
 
 ## Times look wrong, or a gap appears after a restart
@@ -112,10 +112,10 @@ Alerts never include player names or IP addresses, and the message can't ping `@
 
 ## Still stuck?
 
-Write to hello@tickdoctor.example (TODO: real address) and include:
+Write to hello@mcheartbeat.com (TODO: real address) and include:
 
-- the output of `/tickdoctor status`,
-- the `[TickDoctor]` lines from your console at startup,
+- the output of `/mcheartbeat status`,
+- the `[MCHeartbeat]` lines from your console at startup,
 - your Paper version (`/version`) and Java version.
 
 Never send your API key. If you do, rotate it in the server's settings.

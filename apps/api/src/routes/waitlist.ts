@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { waitlistRequest, type WaitlistResponse } from "@tickdoctor/shared";
+import { waitlistRequest, type WaitlistResponse } from "@mcheartbeat/shared";
 import type { ZodError } from "zod";
 import type { Db } from "../db/client.js";
 import { waitlist } from "../db/schema.js";

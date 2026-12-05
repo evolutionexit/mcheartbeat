@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pg_dump | gzip | age (X25519 recipient, authenticated encryption) -> /backups/tickdoctor-YYYY-MM-DD.sql.gz.age
+# pg_dump | gzip | age (X25519 recipient, authenticated encryption) -> /backups/mcheartbeat-YYYY-MM-DD.sql.gz.age
 # The server only knows BACKUP_AGE_RECIPIENT (public key); it cannot decrypt its own backups.
 # Plaintext never touches the disk. Because the server cannot decrypt to verify, the plaintext stream is verified
 # on the fly (tee): it must be a complete gzip whose tail holds pg_dump's "dump complete" marker.
@@ -16,7 +16,7 @@ mkdir -p "$BACKUP_DIR"; chmod 700 "$BACKUP_DIR"
 
 backup_once() {
   local f st
-  f="$BACKUP_DIR/tickdoctor-$(date -u +%F).sql.gz.age"
+  f="$BACKUP_DIR/mcheartbeat-$(date -u +%F).sql.gz.age"
   st="$f.verify"
   rm -f "$f.tmp" "$st"
   # tee feeds a verifier (complete gzip + dump-complete marker) with the same stream that gets encrypted
@@ -27,7 +27,7 @@ backup_once() {
        && [ "$(head -c 21 "$f.tmp")" = "age-encryption.org/v1" ]; then
       mv "$f.tmp" "$f"
       rm -f "$st"
-      find "$BACKUP_DIR" -name 'tickdoctor-*.sql.gz*' -mtime +14 -delete
+      find "$BACKUP_DIR" -name 'mcheartbeat-*.sql.gz*' -mtime +14 -delete
       echo "backup ok $(date -u +%FT%TZ) $(basename "$f") $(stat -c %s "$f") bytes"
       return 0
     fi

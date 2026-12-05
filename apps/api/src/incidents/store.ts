@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { DETECTOR, type Baseline, type Incident } from "@tickdoctor/shared";
+import { DETECTOR, type Baseline, type Incident } from "@mcheartbeat/shared";
 import { iso, isoOrNull, rows, type Exec } from "../db/query.js";
 import { buildBaseline } from "./baseline.js";
 import { severityFor } from "./core.js";

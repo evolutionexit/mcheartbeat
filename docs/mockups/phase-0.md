@@ -6,13 +6,13 @@ Dark background (#0e1116), a faint 16 px block grid in the background that fades
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ ▣ TickDoctor            Features  Pricing  Docs  Demo        [Join waitlist] │
+│ ▣ MCHeartbeat            Features  Pricing  Docs  Demo        [Join waitlist] │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │   Find out why your Minecraft server lags                ┌────────────────┐  │
 │   — in plain English.                                    │ ▲ LAGGING      │  │
 │                                                          │ MSPT 87 ms     │  │
-│   TickDoctor watches your server around the clock.       │ ╱╲__╱╲╱╲___    │  │
+│   MCHeartbeat watches your server around the clock.       │ ╱╲__╱╲╱╲___    │  │
 │   When lag hits, it captures what changed and tells      ├────────────────┤  │
 │   you what to fix, with coordinates.                     │ Finding (HIGH) │  │
 │                                                          │ 2,340 item     │  │

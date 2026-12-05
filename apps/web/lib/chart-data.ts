@@ -1,4 +1,4 @@
-import type { MetricName, MetricsResponse } from "@tickdoctor/shared";
+import type { MetricName, MetricsResponse } from "@mcheartbeat/shared";
 
 export type Pick = "avg" | "min" | "max";
 const COL: Record<Pick, 1 | 2 | 3> = { avg: 1, min: 2, max: 3 };

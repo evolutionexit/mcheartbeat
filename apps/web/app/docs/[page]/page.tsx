@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { DOCS_PAGES } from "@tickdoctor/shared";
+import { DOCS_PAGES } from "@mcheartbeat/shared";
 import { DocPage } from "@/components/docs/doc-page";
 import { DOC_ENTRIES } from "@/lib/docs";
 import { docMetadata } from "@/lib/docs-meta";

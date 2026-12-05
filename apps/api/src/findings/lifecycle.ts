@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { CONFIG_RULE_IDS, type Finding, type FindingEvidence, type FindingScope, type RuleId } from "@tickdoctor/shared";
+import { CONFIG_RULE_IDS, type Finding, type FindingEvidence, type FindingScope, type RuleId } from "@mcheartbeat/shared";
 import type { Db } from "../db/client.js";
 import { iso, isoOrNull, ms, rows, type Exec } from "../db/query.js";
 import type { RecheckConfig } from "../env.js";

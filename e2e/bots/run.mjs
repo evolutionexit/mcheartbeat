@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// TickDoctor simulated players. See README.md. No chat, no commands, no op.
+// MCHeartbeat simulated players. See README.md. No chat, no commands, no op.
 import mineflayer from "mineflayer";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";

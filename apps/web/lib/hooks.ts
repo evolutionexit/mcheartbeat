@@ -5,7 +5,7 @@ import {
   liveSampleEvent,
   liveStatusEvent,
   type ServerHealth,
-} from "@tickdoctor/shared";
+} from "@mcheartbeat/shared";
 import { z } from "zod";
 import { api } from "./api";
 import { loginUrl } from "./auth";

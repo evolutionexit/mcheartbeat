@@ -16,7 +16,7 @@ export const STATUS_SLUG_RE = /^(?!-)(?!.*--)[a-z0-9-]{3,40}(?<!-)$/;
 export const RESERVED_SLUGS = [
   "admin", "api", "app", "badge", "demo", "docs", "help", "login", "logout", "signup", "status", "support",
   "settings", "account", "pricing", "legal", "changelog", "www", "mail", "official", "staff", "mojang", "minecraft",
-  "tickdoctor",
+  "mcheartbeat",
 ] as const;
 
 export const STATUS_THEMES = ["auto", "dark", "light"] as const;
@@ -110,7 +110,7 @@ export type PublicStatus = z.infer<typeof publicStatus>;
 // ---------------------------------------------------------------------------------------------------------
 
 /**
- * A fixed, committed JSON file: apps/web/content/demo/dataset.json, produced by `pnpm --filter @tickdoctor/api
+ * A fixed, committed JSON file: apps/web/content/demo/dataset.json, produced by `pnpm --filter @mcheartbeat/api
  * cli demo:export <serverId> --name "<made-up name>"` from the "Pi (test history)" server (fallback: the seed's
  * demo server). The web /demo pages render ONLY this file (no API calls, no DB), with the same components as
  * the app, read-only.
@@ -119,7 +119,7 @@ export type PublicStatus = z.infer<typeof publicStatus>;
  * Cleaning (the exporter enforces it, and a test checks the committed file):
  *   - server name/title replaced by the made-up name; ids replaced by stable fake UUIDs; no owner, no keys;
  *   - no player names, UUIDs, hashes or IPs anywhere (exception/event messages dropped or scrubbed);
- *   - plugin names kept only if public Paper plugins (keep: spark, TickDoctor; others renamed "Plugin A/B…");
+ *   - plugin names kept only if public Paper plugins (keep: spark, MCHeartbeat; others renamed "Plugin A/B…");
  *   - world names kept only if world / world_nether / world_the_end.
  * Contents: server info (software, version, java, view/sim distance, heap, plugin count), 7 days of 1-min rollups
  *   (downsampled to 5-min for days 2–7) for the dashboard metrics, all incidents with their incidentDetail
